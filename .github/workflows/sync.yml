@@ -1,0 +1,140 @@
+name: Sync workcharter release
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional workcharter release tag, such as v0.4.0 (default: latest stable release)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-workcharter
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      DO_NOT_TRACK: '1'
+      DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Select a release and avoid duplicate pull requests
+        id: release
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="${INPUT_TAG:-}"
+          if [[ -z "$tag" ]]; then
+            tag="$(gh api repos/nguyenquocduyloc/workcharter/releases/latest --jq .tag_name)"
+          fi
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo 'Tag must match ^v[0-9]+\.[0-9]+\.[0-9]+$' >&2
+            exit 2
+          fi
+          recorded="$(python3 -c 'import json; print(json.load(open("mirror.json"))["tag"])')"
+          if [[ "$tag" == "$recorded" ]]; then
+            echo "$tag is already mirrored."
+            echo 'needed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          branch="sync/$tag"
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X GET -f state=open -f base=main -f "head=${GITHUB_REPOSITORY_OWNER}:$branch" --jq '.[0].number // empty')"
+          if [[ -n "$existing" ]]; then
+            echo "Pull request #$existing already mirrors $tag."
+            echo 'needed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          {
+            echo "tag=$tag"
+            echo "branch=$branch"
+            echo 'needed=true'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.release.outputs.needed == 'true'
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.release.outputs.needed == 'true'
+        with:
+          node-version: '24'
+      - name: Fetch and regenerate from the selected tag
+        if: steps.release.outputs.needed == 'true'
+        env:
+          SOURCE_TAG: ${{ steps.release.outputs.tag }}
+        shell: bash
+        run: |
+          mkdir -p .scratch
+          git init -q .scratch/workcharter
+          git -C .scratch/workcharter fetch --depth 1 --no-tags https://github.com/nguyenquocduyloc/workcharter.git "refs/tags/$SOURCE_TAG:refs/tags/$SOURCE_TAG"
+          python3 scripts/sync_skills.py --source .scratch/workcharter --tag "$SOURCE_TAG" --report .scratch/sync-report.json
+      - name: Install the pinned YAML parser
+        if: steps.release.outputs.needed == 'true'
+        run: npm install --prefix .scratch/validation --no-save --no-package-lock --ignore-scripts yaml@2.8.2 # zizmor: ignore[adhoc-packages] The permitted parser is version-pinned and has no dependencies.
+      - name: Validate the regenerated tree before any push or pull request
+        if: steps.release.outputs.needed == 'true'
+        run: python3 scripts/check.py --source .scratch/workcharter
+      - name: Push the validated branch and open a pull request
+        if: steps.release.outputs.needed == 'true'
+        env:
+          SOURCE_TAG: ${{ steps.release.outputs.tag }}
+          SYNC_BRANCH: ${{ steps.release.outputs.branch }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('.scratch/sync-report.json').read_bytes())
+          lines = [
+              f"Mirror workcharter [{report['tag']}](https://github.com/nguyenquocduyloc/workcharter/releases/tag/{report['tag']}).",
+              f"Source commit: `{report['commit']}`.",
+              '',
+          ]
+          for kind in ('added', 'removed', 'changed'):
+              names = ', '.join(f'`{name}`' for name in report['skills'][kind]) or 'None'
+              lines.append(f'{kind.capitalize()} skills: {names}.')
+          lines.extend([
+              '',
+              'Validation passed before pushing: unit tests, strict YAML front matter, mirror drift check, Claude plugin validation and exact skills listing.',
+              '',
+              '**Before merge:** a user with write access must approve the `validate` workflow run in the Actions tab. '
+              'Pull requests opened with `GITHUB_TOKEN` require this approval before their PR CI runs. Merge only after `validate` passes, using a merge commit.',
+          ])
+          Path('.scratch/sync-pr.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
+          git add --all -- skills mirror.json .claude-plugin/plugin.json
+          tree="$(git write-tree)"
+          # Recover a previous successful push whose PR creation failed, without overwriting a branch.
+          existing="$(git ls-remote --heads origin "refs/heads/$SYNC_BRANCH")"
+          if [[ -n "$existing" ]]; then
+            git fetch --depth 1 origin "refs/heads/$SYNC_BRANCH"
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" != "$tree" ]]; then
+              echo "Existing $SYNC_BRANCH differs from the validated tree; refusing to overwrite it." >&2
+              exit 1
+            fi
+          else
+            git switch -c "$SYNC_BRANCH"
+            git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -m "Mirror workcharter $SOURCE_TAG"
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$SYNC_BRANCH"
+          fi
+          existing_pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X GET -f state=open -f base=main -f "head=${GITHUB_REPOSITORY_OWNER}:$SYNC_BRANCH" --jq '.[0].number // empty')"
+          if [[ -z "$existing_pr" ]]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$SYNC_BRANCH" \
+              --title "Mirror workcharter $SOURCE_TAG" --body-file .scratch/sync-pr.md
+          fi

@@ -1,0 +1,19 @@
+{
+  "name": "workcharter",
+  "version": "0.4.0",
+  "description": "workcharter's agent workflow: advice, planning, building, research, review, merging and documentation.",
+  "author": {
+    "name": "Nguyễn Quốc Duy Lộc",
+    "url": "https://github.com/nguyenquocduyloc"
+  },
+  "homepage": "https://github.com/nguyenquocduyloc/workcharter-skills",
+  "repository": "https://github.com/nguyenquocduyloc/workcharter-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "workcharter",
+    "workflow",
+    "planning",
+    "code-review"
+  ]
+}
