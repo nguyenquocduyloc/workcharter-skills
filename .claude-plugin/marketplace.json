@@ -1,0 +1,15 @@
+{
+  "name": "workcharter",
+  "description": "The generated Agent Skills distribution of workcharter.",
+  "owner": {
+    "name": "Nguyễn Quốc Duy Lộc",
+    "url": "https://github.com/nguyenquocduyloc"
+  },
+  "plugins": [
+    {
+      "name": "workcharter",
+      "source": "./",
+      "description": "workcharter's agent workflow as a bundle of skills."
+    }
+  ]
+}
