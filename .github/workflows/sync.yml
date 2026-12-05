@@ -54,7 +54,7 @@ jobs:
             exit 0
           fi
           branch="sync/$tag"
-          existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number // empty')"
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X GET -f state=open -f base=main -f "head=${GITHUB_REPOSITORY_OWNER}:$branch" --jq '.[0].number // empty')"
           if [[ -n "$existing" ]]; then
             echo "Pull request #$existing already mirrors $tag."
             echo 'needed=false' >> "$GITHUB_OUTPUT"
@@ -80,7 +80,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p .scratch
-          git clone --depth 1 --branch "$SOURCE_TAG" https://github.com/nguyenquocduyloc/workcharter.git .scratch/workcharter
+          git init -q .scratch/workcharter
+          git -C .scratch/workcharter fetch --depth 1 --no-tags https://github.com/nguyenquocduyloc/workcharter.git "refs/tags/$SOURCE_TAG:refs/tags/$SOURCE_TAG"
           python3 scripts/sync_skills.py --source .scratch/workcharter --tag "$SOURCE_TAG" --report .scratch/sync-report.json
       - name: Install the pinned YAML parser
         if: steps.release.outputs.needed == 'true'
@@ -129,10 +130,10 @@ jobs:
             fi
           else
             git switch -c "$SYNC_BRANCH"
-            git -c 'user.name=github-actions[bot]' -c user.email= commit -m "Mirror workcharter $SOURCE_TAG"
+            git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -m "Mirror workcharter $SOURCE_TAG"
             git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$SYNC_BRANCH"
           fi
-          existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$SYNC_BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          existing_pr="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X GET -f state=open -f base=main -f "head=${GITHUB_REPOSITORY_OWNER}:$SYNC_BRANCH" --jq '.[0].number // empty')"
           if [[ -z "$existing_pr" ]]; then
             gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$SYNC_BRANCH" \
               --title "Mirror workcharter $SOURCE_TAG" --body-file .scratch/sync-pr.md

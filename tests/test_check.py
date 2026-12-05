@@ -11,6 +11,9 @@ class ListingTests(unittest.TestCase):
         output = "\x1b[?25l│\n◇  Found 2 skills\n\x1b[?25h│\n│    example\n│\n│      Description.\n│    second-skill\n"
         check_listing(output, ["second-skill", "example"])
 
+    def test_singular_listing_is_accepted(self):
+        check_listing("◇  Found 1 skill\n│    example\n", ["example"])
+
     def test_missing_extra_duplicate_and_wrong_count_fail(self):
         for output in ("◇  Found 1 skills\n│    example\n", "◇  Found 2 skills\n│    example\n│    unexpected\n",
                        "◇  Found 2 skills\n│    example\n│    example\n", "◇  Found 3 skills\n│    example\n│    second-skill\n"):

@@ -204,6 +204,28 @@ class SyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected"):
             source_files(self.source, "v0.4.0", "b" * 40)
 
+    def test_tag_only_fetch_ignores_same_named_branch_without_checkout(self):
+        def git(directory, *args):
+            return subprocess.run(["git", "-C", str(directory), *args], check=True, capture_output=True).stdout
+        git(self.source, "init", "--quiet")
+        git(self.source, "add", ".")
+        git(self.source, "-c", "user.name=Test", "-c", "user.email=", "commit", "--quiet", "-m", "Tagged fixture")
+        git(self.source, "tag", "v0.4.0")
+        commit = git(self.source, "rev-parse", "HEAD").decode().strip()
+        (self.source / "template/agents/skills/example/SKILL.md").write_bytes(b"Same-named branch content")
+        git(self.source, "add", ".")
+        git(self.source, "-c", "user.name=Test", "-c", "user.email=", "commit", "--quiet", "-m", "Branch fixture")
+        git(self.source, "branch", "v0.4.0")
+        fetched = self.root.parent / "tag-only"
+        fetched.mkdir()
+        git(fetched, "init", "--quiet")
+        git(fetched, "fetch", "--depth", "1", "--no-tags", self.source.as_uri(), "refs/tags/v0.4.0:refs/tags/v0.4.0")
+        self.assertEqual([path.name for path in fetched.iterdir()], [".git"])
+        self.assertEqual(git(fetched, "for-each-ref", "--format=%(refname)").decode().splitlines(), ["refs/tags/v0.4.0"])
+        files, resolved = source_files(fetched, "v0.4.0", None)
+        self.assertEqual(files["example/SKILL.md"], (skill(), False))
+        self.assertEqual(resolved, commit)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,6 +42,7 @@ jobs:
           print(tag)
           PY
           )"
-          git clone --depth 1 --branch "$tag" https://github.com/nguyenquocduyloc/workcharter.git .scratch/workcharter
+          git init -q .scratch/workcharter
+          git -C .scratch/workcharter fetch --depth 1 --no-tags https://github.com/nguyenquocduyloc/workcharter.git "refs/tags/$tag:refs/tags/$tag"
       - name: Unit tests, front matter, mirror drift, plugin and skills listing
         run: python3 scripts/check.py --source .scratch/workcharter

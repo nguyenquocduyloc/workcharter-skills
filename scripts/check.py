@@ -18,7 +18,7 @@ ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 def check_listing(output: str, expected: list[str]) -> None:
     """The pinned CLI has no JSON list mode. Verify both its count and displayed names."""
     plain = ANSI.sub("", output)
-    counts = re.findall(r"\bFound (\d+) skills\b", plain)
+    counts = re.findall(r"\bFound (\d+) skills?\b", plain)
     names = re.findall(r"(?m)^\s*│ {4}([a-z0-9]+(?:-[a-z0-9]+)*)[ \t]*$", plain)
     if counts != [str(len(expected))] or sorted(names) != sorted(expected):
         raise ValueError(f"skills listing differs from mirror.json: expected {sorted(expected)}, "
