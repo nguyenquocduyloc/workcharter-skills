@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_skills import main, parse_documents, validate, validate_fields  # noqa: E402
+from validate_skills import OPENAI_POLICY, main, parse_documents, validate, validate_fields  # noqa: E402
 
 
 class FieldTests(unittest.TestCase):
@@ -41,6 +41,11 @@ class FieldTests(unittest.TestCase):
                 self.assertTrue(validate_fields(data, "example"))
         self.assertTrue(validate_fields({"name": "another", "description": "Description"}, "example"))
 
+    def test_policy_markers_require_their_generated_fields(self):
+        for metadata in ({"invocation": "user"}, {"requires": "work-tracker"}):
+            with self.subTest(metadata=metadata):
+                self.assertTrue(validate_fields({"name": "example", "description": "Description", "metadata": metadata}, "example"))
+
 
 class YAMLTests(unittest.TestCase):
     def test_real_yaml_parser_handles_folded_and_quoted_scalars(self):
@@ -69,6 +74,23 @@ class YAMLTests(unittest.TestCase):
             with contextlib.redirect_stderr(error):
                 self.assertEqual(main(["--root", str(root)]), 1)
             self.assertIn("skills/example/SKILL.md", error.getvalue())
+
+    def test_owner_only_skill_requires_exact_codex_policy(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "skills/example"
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                "---\nname: example\ndescription: Description\nmetadata:\n  invocation: user\n"
+                "disable-model-invocation: true\n---\nBody\n"
+            )
+            self.assertIn("agents/openai.yaml", "\n".join(validate(root)[1]))
+            (folder / "agents").mkdir()
+            policy = folder / "agents/openai.yaml"
+            policy.write_bytes(b"policy:\n  allow_implicit_invocation: true\n")
+            self.assertTrue(validate(root)[1])
+            policy.write_bytes(OPENAI_POLICY)
+            self.assertEqual(validate(root), (1, []))
 
     def test_missing_front_matter_empty_tree_and_missing_skill_file_fail(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -57,7 +57,8 @@ class TransformTests(unittest.TestCase):
 
     def test_unrecognized_metadata_syntax_fails_closed(self):
         for extra in (b"metadata: {invocation: user}\n", b"metadata:\n  invocation: [user]\n",
-                      b"metadata:\n  invocation: user\n  invocation: user\n"):
+                      b"metadata:\n  invocation: user\n  invocation: user\n",
+                      b"'metadata':\n  invocation: user\n", b"metadata :\n  invocation: user\n"):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 transform(skill(extra=extra))
 
@@ -180,6 +181,16 @@ class SyncTests(unittest.TestCase):
         def git(*args):
             return subprocess.run(["git", "-C", str(self.source), *args], check=True, capture_output=True).stdout
         git("init", "--quiet")
+        (self.source / ".gitattributes").write_text(
+            "template/agents/skills/example/assets/* export-ignore\n"
+            "template/agents/skills/example/references/* export-subst\n"
+        )
+        folder = self.source / "template/agents/skills/example"
+        (folder / "assets").mkdir()
+        (folder / "assets/data.bin").write_bytes(b"\x00\xff")
+        (folder / "references").mkdir()
+        reference = b"Keep literal substitution markers: $Format:%H$\n"
+        (folder / "references/detail.md").write_bytes(reference)
         git("add", ".")
         git("-c", "user.name=Test", "-c", "user.email=", "commit", "--quiet", "-m", "Fixture")
         git("tag", "v0.4.0")
@@ -187,6 +198,8 @@ class SyncTests(unittest.TestCase):
         (self.source / "template/agents/skills/example/SKILL.md").write_bytes(b"uncommitted edit")
         files, resolved = source_files(self.source, "v0.4.0", None)
         self.assertEqual(files["example/SKILL.md"], (skill(), False))
+        self.assertEqual(files["example/assets/data.bin"], (b"\x00\xff", False))
+        self.assertEqual(files["example/references/detail.md"], (reference, False))
         self.assertEqual(resolved, commit)
         with self.assertRaisesRegex(ValueError, "expected"):
             source_files(self.source, "v0.4.0", "b" * 40)

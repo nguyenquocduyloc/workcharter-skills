@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 from _frontmatter import NAME, front_matter
+from sync_skills import OPENAI_POLICY
 
 YAML_VERSION = "2.8.2"
 DEFAULT_MODULE = Path(__file__).resolve().parents[1] / ".scratch/validation/node_modules/yaml"
@@ -86,6 +87,10 @@ def validate_fields(data: object, folder: str) -> list[str]:
         meta = data["metadata"]
         if not isinstance(meta, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in meta.items()):
             problems.append("metadata must be a map of strings to strings")
+        elif meta.get("invocation") == "user" and data.get("disable-model-invocation") is not True:
+            problems.append("metadata.invocation: user requires disable-model-invocation: true")
+        if isinstance(meta, dict) and meta.get("requires") == "work-tracker" and "compatibility" not in data:
+            problems.append("metadata.requires: work-tracker requires compatibility")
     if "disable-model-invocation" in data and type(data["disable-model-invocation"]) is not bool:
         problems.append("disable-model-invocation must be a boolean")
     return problems
@@ -114,6 +119,11 @@ def validate(root: Path, module: Path = DEFAULT_MODULE) -> tuple[int, list[str]]
     for result in parse_documents(documents, module):
         path = result["path"]
         problems = [result["error"]] if "error" in result else validate_fields(result["data"], Path(path).parent.name)
+        data = result.get("data")
+        if isinstance(data, dict) and isinstance(data.get("metadata"), dict) and data["metadata"].get("invocation") == "user":
+            policy = (root / path).parent / "agents/openai.yaml"
+            if policy.is_symlink() or not policy.is_file() or policy.read_bytes() != OPENAI_POLICY:
+                problems.append("metadata.invocation: user requires the generated agents/openai.yaml policy")
         errors.extend(f"{path}: {problem}" for problem in problems)
     return len(documents), errors
 

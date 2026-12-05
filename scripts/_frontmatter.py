@@ -25,16 +25,22 @@ def metadata(data: bytes) -> dict[str, str]:
     result: dict[str, str] = {}
     active = False
     seen = False
+    seen_key = False
     for line in lines:
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         if not line.startswith((" ", "\t")):
+            if not re.match(r"[a-z][a-z0-9-]*:(?:[ \t]|$)", line):
+                raise ValueError("generation requires unquoted, unindented top-level keys")
+            seen_key = True
             active = bool(re.fullmatch(r"metadata:[ \t]*(?:#.*)?", line))
             if line.startswith("metadata:"):
                 if seen or not active:
                     raise ValueError("metadata must be a single indented string map")
                 seen = True
             continue
+        if not seen_key:
+            raise ValueError("generation requires unquoted, unindented top-level keys")
         if not active:
             continue
         entry = re.fullmatch(r" +([A-Za-z0-9_/-]+):[ \t]*(.*)", line)

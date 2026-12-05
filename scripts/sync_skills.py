@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
 
 from _frontmatter import NAME, front_matter, metadata
@@ -67,18 +65,17 @@ def source_files(source: Path, tag: str, commit: str | None) -> tuple[Files, str
         if commit is not None and commit != resolved:
             raise ValueError(f"tag {tag} resolves to {resolved}, expected {commit}")
         files: Files = {}
-        archive = git(source, "archive", resolved, SOURCE_PATH)
-        with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as tree:
-            for entry in tree:
-                if entry.isdir():
-                    continue
-                path = Path(entry.name)
-                if not entry.isfile() or path.is_absolute() or ".." in path.parts:
-                    raise ValueError(f"unsupported upstream archive entry: {entry.name}")
-                relative = path.relative_to(SOURCE_PATH).as_posix()
-                stream = tree.extractfile(entry)
-                assert stream is not None
-                files[relative] = (stream.read(), bool(entry.mode & 0o111))
+        # Read blobs directly: git archive can apply export-ignore/export-subst attributes.
+        for entry in git(source, "ls-tree", "-rz", resolved, "--", SOURCE_PATH).split(b"\0"):
+            if not entry:
+                continue
+            header, raw_path = entry.split(b"\t", 1)
+            mode, kind, oid = header.split()
+            path = Path(raw_path.decode("utf-8"))
+            if kind != b"blob" or mode not in (b"100644", b"100755") or path.is_absolute() or ".." in path.parts:
+                raise ValueError(f"unsupported upstream tree entry: {path}")
+            relative = path.relative_to(SOURCE_PATH).as_posix()
+            files[relative] = (git(source, "cat-file", "blob", oid.decode("ascii")), mode == b"100755")
         return files, resolved
     if commit is None or not COMMIT.fullmatch(commit):
         raise ValueError("an extracted tree requires --commit with the tag's full commit SHA")
@@ -232,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
         report = sync(args.root.resolve(), args.source.resolve(), args.tag, args.commit, args.check)
         if args.report:
             args.report.write_bytes(json_bytes(report))
-    except (OSError, ValueError, KeyError, tarfile.TarError) as exc:
+    except (OSError, ValueError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     if report["differences"]:
