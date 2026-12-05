@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DO_NOT_TRACK: '1'
+      DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Install the pinned YAML parser
+        run: npm install --prefix .scratch/validation --no-save --no-package-lock --ignore-scripts yaml@2.8.2 # zizmor: ignore[adhoc-packages] The permitted parser is version-pinned and has no dependencies.
+      - name: Fetch the recorded workcharter release
+        shell: bash
+        run: |
+          tag="$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import re
+          tag = json.loads(Path('mirror.json').read_bytes())['tag']
+          if not isinstance(tag, str) or not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
+              raise SystemExit('Invalid tag in mirror.json')
+          print(tag)
+          PY
+          )"
+          git clone --depth 1 --branch "$tag" https://github.com/nguyenquocduyloc/workcharter.git .scratch/workcharter
+      - name: Unit tests, front matter, mirror drift, plugin and skills listing
+        run: python3 scripts/check.py --source .scratch/workcharter
