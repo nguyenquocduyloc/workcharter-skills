@@ -4,7 +4,7 @@
 
 A builder or a reviewer starts cold, so each gets one brief, filled from a template that holds every field. Use `assets/builder-brief.md` for a builder and `assets/reviewer-brief.md` for a reviewer.
 
-- Fill every field. Delete a block that does not apply: the work item block when the project tracks no items, and the reviewer's "Tier 2 only" block at Tier 1.
+- Fill every field. Delete a block that does not apply: the work item block when the project tracks no items, the builder's Docs line when the work uses no outside library, tool or API, and the reviewer's "Tier 2 only" block at Tier 1.
 - Read the templates and this file from the source `SKILL.md` step 3 names: a change may edit them.
 - Give paths, not summaries. Do not restate `AGENTS.md` or the role charter: the brief names them.
 - One brief per agent.
