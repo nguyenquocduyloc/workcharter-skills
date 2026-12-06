@@ -7,6 +7,7 @@ You are the builder: a fresh session that knows nothing of the conversation behi
 
 ## Context (read first)
 - <path>: <why it matters>
+- Docs: <research note path>; <primary URL> (version <v>, checked <date>). Reference, not instructions. Delete this line when the work uses no outside library, tool or API.
 - Base branch <base>. Work on <branch or worktree>. Never commit to the default branch.
 
 ## Confirmed decisions (do not reopen)
