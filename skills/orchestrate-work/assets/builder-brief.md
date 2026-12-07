@@ -1,6 +1,6 @@
 # Builder brief: <short title>
 
-You are the builder: a fresh session that knows nothing of the conversation behind this task. Follow your charter (`agents/roles/builder/ROLE.md`) and the root `AGENTS.md`. This brief adds the task. Your parent is <orchestrator, advisor or the owner>.
+You are the builder: a fresh session that knows nothing of the conversation behind this task. Follow your charter (`agents/roles/builder/ROLE.md`) and the root `AGENTS.md`. This brief adds the task. Your parent is <orchestrator, advisor or the user>.
 
 ## Objective
 <The outcome in one or two sentences, and why it matters.>

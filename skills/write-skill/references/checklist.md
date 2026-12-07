@@ -9,7 +9,7 @@ A skill follows the open Agent Skills format. Only the fields below are allowed 
 | `name` | Required. 1 to 64 characters: lowercase letters, digits, single hyphens, no leading or trailing hyphen. Equals the folder name and is unique across all skills. |
 | `description` | Required. 1 to 1024 characters: what it does and when to use it. |
 | `compatibility` | Optional. 1 to 500 characters: environment requirements only. |
-| `metadata.invocation` | Optional, `user` or absent. `user` means only the owner starts it (shared state, spend, approval). Absent means any agent may. |
+| `metadata.invocation` | Optional, `user` or absent. `user` means only the user starts it (shared state, spend, approval). Absent means any agent may. |
 | `metadata.requires` | Optional, `work-tracker`. Set it when the steps create, read or move work items, or need this template's tools. The installer skips these skills by default. |
 | `license` | Optional. Only for an imported skill: the upstream license. |
 | `allowed-tools` | Optional, experimental. Space-separated; no commas. |
