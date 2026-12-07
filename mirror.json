@@ -1,13 +1,14 @@
 {
   "source_repository": "https://github.com/nguyenquocduyloc/workcharter",
-  "tag": "v0.6.0",
-  "commit": "5af0840ce24bc05777b775c3b00540e778681d88",
+  "tag": "v0.7.0",
+  "commit": "63b8793e900fe723e68a46ef90fe86e15f1da869",
   "exclude": [
     "tailor-template"
   ],
   "skills": [
     "advisor-partner",
     "merge-work",
+    "model-domain",
     "new-work-item",
     "orchestrate-work",
     "plan-work",
@@ -15,6 +16,7 @@
     "research-question",
     "review-security",
     "review-work",
+    "second-opinion",
     "write-doc",
     "write-skill"
   ]

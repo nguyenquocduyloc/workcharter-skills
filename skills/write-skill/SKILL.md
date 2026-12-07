@@ -13,7 +13,7 @@ Use this when a procedure should become a skill. A skill is a procedure: not a f
 5. Write the body in about 40 lines: ordered steps, how to verify the result, and when to stop and ask. Say who uses it only if the steps differ by role; the role charters list the skills they use.
 6. Move long detail, templates and commands to `references/`, `scripts/` or `assets/`, linked relative to the skill folder, so the skill stays portable.
 7. Write for any agent: no tool's invocation syntax and no secret or personal path in the skill. If the steps need this repo's work tracker, say so with `metadata.requires: work-tracker` and write them concretely; otherwise keep them neutral.
-8. A skill that changes shared state or spends money gets `metadata.invocation: user`, and the owner approves it, unless an agent role must start it and its own steps hold the gate (`merge-work`).
+8. A skill that changes shared state or spends money gets `metadata.invocation: user`, and the user approves it, unless an agent role must start it and its own steps hold the gate (`merge-work`).
 9. Run the repository's check and fix what it reports.
 
 ## Verify
