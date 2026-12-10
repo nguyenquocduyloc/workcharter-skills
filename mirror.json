@@ -1,7 +1,7 @@
 {
   "source_repository": "https://github.com/nguyenquocduyloc/workcharter",
-  "tag": "v0.8.0",
-  "commit": "a8b8ee47ce21d1e2ef1b00b0c6d5042cde07afba",
+  "tag": "v0.9.0",
+  "commit": "8708b801b4d57efa96d5cf87485885a6eaf8ca99",
   "exclude": [
     "tailor-template"
   ],
