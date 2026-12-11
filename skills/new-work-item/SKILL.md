@@ -34,4 +34,4 @@ Do not invent ids by hand; `new_item.py` handles dates and collisions.
 
 ## Stop and ask
 
-- The request has two plausible readings or the scope is unbounded: queue the question and block the item on it.
+- The request has two plausible readings or the scope is unbounded: raise the question as `agents/protocols/escalation.md` says and block the item on it.

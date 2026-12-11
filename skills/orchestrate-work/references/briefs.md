@@ -25,8 +25,8 @@ The verdict is `pass` (the reviewer approves: no open blocker or major) or `bloc
 
 ## Fix loop
 
-1. Send each blocking finding back to the builder with its location and an exact fix. Check that fix in a throwaway scratch copy outside the pull request worktree, against the same rules, and confirm it adds no new finding. A reviewer never edits tracked files in the worktree.
+1. Send each blocking finding back to the builder with its location and an exact fix. Check that fix in a throwaway scratch copy outside the pull request worktree, against the same rules, and confirm it adds no new finding. Remove the copy afterwards. A reviewer never edits tracked files in the worktree.
 2. A minor finding is fixed in the same pull request if one round does it. Otherwise file it where the project keeps follow-ups (`work/inbox/` if the project has one, or an issue).
 3. After each fix push, recompute the tier, re-review the delta and have the reviewer finish on the new head through `references/review-tiers.md`'s landing procedure.
-4. Cap the rounds spent on fixtures, graders and golden tasks. When one stalls, split that part into a follow-up (`work/inbox/` if the project has one, or an issue) instead of spending the pull request's whole loop limit on it.
+4. Cap the rounds spent on fixtures, graders and golden tasks at two rounds on one fixture, grader or golden task. When one stalls, split that part into a follow-up (`work/inbox/` if the project has one, or an issue) instead of spending the pull request's whole loop limit on it.
 5. At the loop limit (step 7 of `SKILL.md`), stop. Escalate to your parent with the pull request, the open findings and what each loop changed.

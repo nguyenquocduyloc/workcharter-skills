@@ -1,7 +1,7 @@
 # Credits: advisor-partner
 
 `advisor-partner` is inspired by Matt Pocock's skills; it does not copy their text. The debt is
-recorded here rather than as an import: this folder is rewritten for workcharter, and no paragraph,
+recorded here rather than as an import: this folder is written for workcharter, and no paragraph,
 example or instruction comes from the upstream skills.
 
 | Field | Value |
