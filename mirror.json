@@ -1,17 +1,21 @@
 {
   "source_repository": "https://github.com/nguyenquocduyloc/workcharter",
-  "tag": "v0.10.0",
-  "commit": "358d77a99f5d6fffc64221e763a4e66f7167d6c9",
+  "tag": "v0.11.0",
+  "commit": "ec7b264b65b898c3f342e92be34d98dd9769903f",
   "exclude": [
     "tailor-template"
   ],
   "skills": [
     "advisor-partner",
+    "case-breakdown",
+    "grant",
+    "grant-authority",
     "merge-work",
     "model-domain",
     "new-work-item",
     "orchestrate-work",
     "plan-work",
+    "progress-report",
     "record-decision",
     "research-question",
     "review-security",

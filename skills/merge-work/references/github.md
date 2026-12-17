@@ -7,8 +7,8 @@ Read this when the project is on GitHub. Nothing here is required elsewhere. `gh
 - Files the PR changes, to read (never to make the reviewed-files manifest from): `gh api --paginate repos/<o>/<r>/pulls/<n>/files --jq '.[].filename'`
 - State, base, head, origin and mergeability: `gh api repos/<o>/<r>/pulls/<n> --jq '{state, draft, base: .base.ref, head: .head.sha, fork: ((.head.repo.full_name // "") != .base.repo.full_name), mergeable_state}'`. `clean` can merge; `behind`, `blocked`, `dirty` and `unstable` cannot yet. `fork: true` means a pull request from a fork.
 - Checks on that head commit: `gh api --paginate repos/<o>/<r>/commits/<sha>/check-runs --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'`, and commit statuses, every page, newest first: `gh api --paginate repos/<o>/<r>/commits/<sha>/statuses --jq '.[] | [.context, .state, .description] | @tsv'`. This lists every status ever posted: only the newest line whose context is `agent-review`, compared without regard to case as the guard does, counts, even when it is a failure and an older `success` is still listed below it. The `<sha>` must be the PR's current head. Read every page: a page that fails to load makes the read fail, never pass.
-- Record the owner's grant on the PR (policy `owner`): `gh api repos/<o>/<r>/issues/<n>/comments -F body=@file`
-- Merge commit, under `agent` only when the default branch has no `tools/merge_guarded.py`, under `owner` after the grant: `gh api -X PUT repos/<o>/<r>/pulls/<n>/merge -f merge_method=merge -f sha=<head sha>`. With `sha` set to the head you checked, GitHub refuses the merge if the branch moved after your checks.
+- Record the owner's grant on the PR (policy `owner`, an ordinary grant): `gh api repos/<o>/<r>/issues/<n>/comments -F body=@file`. A `grant` or `grant-authority` run comments only on its own pull requests, and never on a named pull request it did not open.
+- Merge commit, under `agent` only when the default branch has no `tools/merge_guarded.py`, under `owner` after an ordinary grant (never in a `grant` or `grant-authority` run, which merges only through the guard recipe or hands the pull request back): `gh api -X PUT repos/<o>/<r>/pulls/<n>/merge -f merge_method=merge -f sha=<head sha>`. With `sha` set to the head you checked, GitHub refuses the merge if the branch moved after your checks.
 
 ## The bootstrap
 
@@ -161,7 +161,7 @@ Anything else: stop (step 7). Under `agent`, when the default branch has `tools/
 
 ## Policy `owner`
 
-The floor of `merge-work` steps 1 and 2 applies here too: run the merge-policy check through the bootstrap with `HEAD_SHA` set to the reviewed head, and compare the floor it prints with the item's `review_tier` or, with no item, with the tier of the review you can name. After the owner's grant and steps 2 to 6, merge with the pinned merge commit above. Running the merge-guard recipe with `OWNER_GRANTED=1` is an optional extra machine check: the guard refuses under a trusted `owner` policy unless it is told the grant exists, and it cannot check the grant itself.
+The floor of `merge-work` steps 1 and 2 applies here too: run the merge-policy check through the bootstrap with `HEAD_SHA` set to the reviewed head, and compare the floor it prints with the item's `review_tier` or, with no item, with the tier of the review you can name. After the owner's ordinary grant and steps 2 to 6, merge with the pinned merge commit above. This direct route is for ordinary (non-skill) grants only: a `grant` or `grant-authority` run never uses it, and merges only through the guard recipe, as `merge-work` step 8 says, or hands the pull request back. For an ordinary grant, running the merge-guard recipe with `OWNER_GRANTED=1` is an optional extra machine check: the guard refuses under a trusted `owner` policy unless it is told the grant exists, and it cannot check the grant itself.
 
 ## The merge guard
 

@@ -2,7 +2,7 @@
 title: <short title of the objective>
 status: draft
 mode: <advise|brief|implement|explain>
-intensity: <normal|long>
+intensity: <normal|long|hardcore|extreme>
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DD>
 items: []
@@ -36,7 +36,7 @@ Settled terms to carry to the orchestrator, who owns the glossary. One row per t
 | <B1> | <question> | <the user's choice> | <the options not chosen, and why> | <why> | <Evaluation Lens in one line> | <high, medium or low, and what would settle it> | <what it commits the project to> |
 
 ## Advisor-decided
-Choices the advisor made because they failed the owner-decision filter; the user may veto any at Confirm.
+Choices the advisor made because they failed the owner-decision filter, or points the user declined to co-decide and delegated at `extreme` (naming the user's delegation); the user may veto any at Confirm.
 - <choice and reason>
 
 ## Sources
@@ -53,8 +53,13 @@ Choices the advisor made because they failed the owner-decision filter; the user
 ## Success criteria
 1. <criterion>. Check: `<command>`. Expected: <result>.
 
+## Cases
+Not required at `normal`; at `long`, offer `case-breakdown` when the change has a `high`-risk trigger in `agents/skills/case-breakdown/references/cases.md` (the user may decline; record a declined `long` offer here); mandatory at every intensity above `long` before Confirm; whenever it runs and the skill is not installed, list material cases here by hand; follow `agents/skills/case-breakdown/references/selection.md` and record the table defined in `agents/skills/case-breakdown/references/cases.md`.
+
 ## Implementation
 - <choice>
+- Agent or model per role: <slot>: <agent or model (tier); or UNCONFIRMED>
+- Quality: <prototype | usable | solid (or "default, not chosen") | polished>; deadline: <YYYY-MM-DD or "no deadline">
 
 ## Resume
 Point to files, never copy; no secrets; mark any omission `[omitted: <kind>]`.
@@ -66,7 +71,8 @@ Point to files, never copy; no secrets; mark any omission `[omitted: <kind>]`.
 - If/then: <if the user answers X, then do Y>
 
 ## Todo
-- [ ] <task> (<item id or pull request link>)
+Weights sum to 100, set at Confirm, and a line counts toward completion only with evidence; the `progress-report` skill reads this section.
+- [ ] <weight>% <task> (<item id or pull request link>) — evidence: <merged pull request with green CI, or delivered file>
 
 ## UNCONFIRMED points
 - <point, its evidence and who must confirm it; or "none">
@@ -76,3 +82,9 @@ Each risk the user accepted, or verdict they overrode, in their words.
 | Id | Risk or disagreement | The user's words (verbatim) |
 |---|---|---|
 | <R1> | <the named risk or the disagreement> | <the user's words, or `[omitted: <kind>]`> |
+
+## Accepted defects
+Red lines and the review and CI gates are never waived at any quality level.
+| What | Severity | Why accepted | Workaround | Paydown |
+|---|---|---|---|---|
+| <what the defect is> | <severity> | <why it is accepted> | <workaround or none> | <when or how it will be fixed> |
