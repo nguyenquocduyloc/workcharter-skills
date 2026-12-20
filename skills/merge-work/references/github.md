@@ -148,7 +148,7 @@ If it stops on the comparison, `origin` is another repository, an unsynchronized
 
 ## The gate under policy `agent`
 
-Right before step 8, read the live pull request and the head's checks and statuses with the commands above. Merge only if all of this holds:
+Complete the review checks in `merge-work` step 2 before either merge route. Right before step 8, read the live pull request and the head's checks and statuses with the commands above. Merge only if all of this holds:
 
 - the PR is open, not a draft, its base is the default branch, `fork` is `false` and `mergeable_state` is `clean`;
 - `head` is the landed head the reviewer cleared, and the changed files match its reviewed-files manifest, recorded after landing and including the item's record files (`work/items/<id>/`, or a light item's single file): any later push makes the status stale;

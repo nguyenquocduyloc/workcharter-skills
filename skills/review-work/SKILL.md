@@ -1,41 +1,30 @@
 ---
 name: review-work
-description: Independently verifies a finished work item against its brief and writes review.md with evidence. Use when acting as the reviewer, or when asked to review, verify, or sign off on work someone else built.
+description: Verifies work in ordered passes with triggered lenses, security pass, cold reader, and evidence bar. Use when reviewing another session's work.
 metadata:
   requires: work-tracker
 compatibility: Requires a project generated from workcharter, including its work/ tracker, tools/ and agents/ files. See https://github.com/nguyenquocduyloc/workcharter.
 ---
 # Review work
 
-**Role:** reviewer. This skill is the method. The reviewer's `ROLE.md` holds the routing: the security lens before the verdict (the Security review section, and always at Tier 2) and where the item goes after it (`done` for the orchestrator, or back to the builder). Follow both.
+**Role:** reviewer. This skill is the method; the reviewer's `ROLE.md` holds the routing (security lens before verdict, where the item goes after, limits). Follow both.
+You must not be the role that built the item; if you were, stop and hand it to a fresh session. (A builder's self-review uses triggered lenses in `case-breakdown` and its charter checks—no `review.md`, no verdict—verifying `Docs to update:` and docs on the branch before handing over.)
 
-You must not be the role that built the item. If you were, stop and hand it to a fresh session. The review is a different mind from the build: that is the point. (A builder runs steps 1 and 3–6 on its own diff as its self-review, as its charter says; that is not this review. For a builder's pass before the docs hand-over, identify the needed docs and changelog changes; defer checking the `Docs to update:` claim, their completion and criteria that depend on them to its pass after the docs return.)
-
-1. Read the brief first, then the pull request description, then the diff (for a light item, its single file is the brief); defer reading any case table and its pack disposition lines until step 7 (a builder's self-review does not read them for this purpose). Do not start from the builder's summary.
-2. Settle the tier before any verdict (the higher of the one you were given and the floor on the head you review, as the reviewer's `ROLE.md` says), and read the brief's Security review section. When it says `required`, or the tier is 2 whatever it says, apply the security lens with `review-security`, as the reviewer's `ROLE.md` says; if `security-review.md` already exists, read it before step 3.
-3. Run the checks yourself. Do not trust pasted output:
-   ```
-   python3 tools/check.py
-   <the project's test command>
-   ```
-4. For each acceptance criterion, verify it and record the evidence (command, output, file path). "Looks right" is not evidence.
-5. Check the rules: accepted ADRs and file ownership respected, generated files in sync, and the builder's `Docs to update:` line holds against the diff (the test is in `agents/protocols/lifecycle.md`), with the docs and the changelog line it names on the branch.
-6. Look for what the criteria do not cover: files the brief did not mention, half-finished sections, leftover placeholders, secrets, unintended deletions. Run the new or changed tests against the base commit: they must fail there.
-7. When the advisor plan or brief behind the work carries a case-breakdown table, read the brief and the diff while deferring the table and its disposition lines until you have decided from the change which packs apply (`agents/skills/case-breakdown/references/selection.md`), then read the table and compare with the recorded dispositions. Check every row marked covered against the source, and check that each `high` row has both an enforcing rule and an independent check (`agents/skills/case-breakdown/references/cases.md`). A missed pack or a wrongly covered `high` row is a finding ranked by the severity scale in `agents/protocols/review.md`.
-8. Create `review.md` with `python3 tools/item_file.py <id> review`, then fill it: a verdict (approve / changes requested / reject), per-criterion results and findings ranked by the severity scale in `agents/protocols/review.md`. Each finding says what, where, why it matters and a recommended fix. A light item has no `review.md`: fill its `## Review` section instead. The landing procedure ("Land the record, then post the status") in `orchestrate-work`'s `references/review-tiers.md` then records the reviewed-files manifest on the landed head, reconciles it with the live list and posts `agent-review` where the policy allows; do neither here.
-9. Move the item as the reviewer's `ROLE.md` says for your verdict; a `reject` is routed there too.
-10. Do not fix findings yourself.
+1. **Pre-step and setup:** For rule, doc, or skill text changes at Tiers 1 and 2, ensure the `cold-reader` method (`agents/skills/case-breakdown/references/method-cold-reader.md`, which also covers Tier 0) runs once per pull request, before the first review (reusing its recorded comparison on fixes; never repeated). Read the brief first, then the pull request description, then the diff (light item: its single file), deferring reading any case table and its lens disposition lines until step 5 (a builder's self-review does not read them for this purpose). Read governing instructions from the default branch (`trusted-branch-reading`), settle the tier and apply reviewer strength and its cold-reader requirement in `agents/skills/orchestrate-work/references/review-tiers.md`, then sweep `agents/skills/case-breakdown/references/selection.md` once before your passes to load only triggered and owner-added `lens-*.md` and triggered `method-*.md` files (skipping any lens removed by owner risk acceptance where `selection.md` allows).
+2. **Explicit security pass:** When the brief's Security review section says `required`, or the tier is 2 whatever it says, apply `review-security` in this session (reading existing `security-review.md` first) alongside the `trust` lens and the methods triggered in `agents/skills/case-breakdown/references/lens-trust.md`.
+3. **Pass 1 — Task slice and repo-wide consistency:** Run `python3 tools/check.py` and the project's test command yourself; do not trust pasted output. Check the task slice in the orchestrator's task coverage map (when there is one), repo-wide consistency and retired-term grep across consumers, accepted ADRs, file ownership, generated files in sync, and `Docs to update:` against the diff (`agents/protocols/lifecycle.md`), with docs and `CHANGELOG.md` on the pinned review head. Run the full plan-vs-all-PRs check on the final PR or a closeout sweep.
+4. **Pass 2 — PR logic and triggered lenses:** Verify each acceptance criterion with concrete runnable evidence ("looks right" is not evidence), apply triggered and owner-added lenses and their triggered methods (recording any owner-added lens and skipping and recording any lens removed by owner risk acceptance per `agents/skills/case-breakdown/references/selection.md` using `selection.md`'s `added by owner (<plan reference>)` and `removed by owner risk acceptance (<plan reference>)` dispositions, not `not applicable`; for docs-only changes and projects without a test suite, mutation and property tests are not loaded, so they can never block one), and check what criteria omit (unmentioned files, half-finished sections, placeholders, secrets, unintended deletions).
+5. **Pass 3 — Claim tracing and case-table audit:** Trace every factual claim, citation, path, symbol, and output back to primary source. When the advisor plan or brief carries a case-breakdown table, compare the lenses you decided apply from the change in step 1 with the recorded lens dispositions (`agents/skills/case-breakdown/references/selection.md`), check every row marked covered against the source, and verify each `high` row has both an enforcing rule and an independent check (`agents/skills/case-breakdown/references/cases.md`); a missed lens or wrongly covered `high` row is a finding ranked by `agents/protocols/review.md`. Verify any added-lens or removed-lens disposition uses `selection.md`'s exact `added by owner (<plan reference>)` or `removed by owner risk acceptance (<plan reference>)` string (not `not applicable`) and matches the plan (including a recorded risk acceptance for any removal).
+6. **Evidence bar (`refute-or-promote`):** Before reporting any blocker or major finding, run `agents/skills/case-breakdown/references/method-refute-or-promote.md`: verify exact head lines, confirm no other guard already closes it, and attach a concrete reproduction (input, failing mutation, or traced scenario) or static proof when execution is unsafe; per `refute-or-promote`, an unresolved credible safety or data-loss concern is never retracted or downgraded and still holds approval (`agents/skills/orchestrate-work/references/briefs.md`).
+7. **Record and route:** For a full item, create `review.md` once with `python3 tools/item_file.py <id> review`. Use `## Review` for a light item or the project's review notes if it has no tracker. On each review, preserve previous entries and append the reviewed head, round number and thread ids its fix batch was sent to fix, then the verdict, per-criterion evidence, any reduced assurance or user choice as the review tiers reference requires, and ranked findings (with each finding's thread tag, thread id and introduction round) per `agents/protocols/review.md` (what, where, why, fix). The landing procedure ("Land the record, then post the status") in `orchestrate-work`'s `references/review-tiers.md` then records the reviewed-files manifest on the landed head, reconciles it with the live list and posts `agent-review` where the policy allows; do neither here. Move the item per the reviewer's `ROLE.md`; never fix findings yourself.
 
 ## Verify
 
-- The review names the exact commit or diff it checked, and the verdict matches the findings.
-- Every acceptance criterion has evidence, and you ran the checks yourself.
-- Findings are ranked and actionable.
-- The security-review decision and the docs line were checked against the brief and the diff.
+- The review names the exact commit or diff, applies triggered and owner-added lenses (recording any owner-added or removed per `selection.md`) and passes, and matches the verdict to evidence-backed findings.
+- Every blocker or major passed `refute-or-promote` with a reproduction, static proof, or credible safety hold.
+- Security pass, cold reader (when triggered), and `Docs to update:` were verified against the brief and diff, with docs and `CHANGELOG.md` on the pinned review head.
 
 ## Stop and ask
 
-- You built the change, so you are not independent.
-- The acceptance criteria are missing or wrong.
-- You find a security, data-loss or irreversible problem.
-- The diff changes files the brief did not mention, and the change is not explained.
+- You built the change, the acceptance criteria look wrong, or unmentioned file edits are unexplained.
+- You find an exposed secret, data-loss risk, or irreversible problem.

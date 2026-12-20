@@ -12,8 +12,8 @@ Load this file only when the intensity is `extreme`; in `normal`, `long` and `ha
 ## Agents and models per role
 
 - **Co-decide each role**: present the agent or model for each needed role slot ([models](models.md)) as a decision question with a marked recommendation and confidence, so the user co-decides; record the chosen agent or model per role in the plan's `## Implementation` section.
-- **Allowed sources**: take options only from the user's own model mapping (`~/.agents/models.md` or the project's `agents/models.md`) and the live catalog of what the user has installed or can reach, keeping every slot at or above its minimum tier in [models](models.md).
-- **Missing or empty mapping**: if the user's model mapping is missing or empty and the live catalog does not settle the slot, ask the user which installed agent or model to use, record any unverified choice as `UNCONFIRMED`, and never invent model or vendor names.
+- **Allowed sources**: take options only from the user's own model mapping (`~/.agents/models.md` or the project's `agents/models.md`) and the live catalog of what the user has installed or can reach, keeping non-reviewer slots at or above their minimum tiers in [models](models.md). For reviewers, follow [models](models.md) and its recorded user-choice rule.
+- **Missing or empty mapping**: if the user's model mapping is missing or empty and the live catalog does not settle the slot, ask the user which installed agent or model to use, record any unverified choice as `UNCONFIRMED`, and never invent model ids (`<provider>/<model>`).
 
 ## Plan structure
 
