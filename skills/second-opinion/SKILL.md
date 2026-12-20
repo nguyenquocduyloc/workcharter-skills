@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Gives a second, independent opinion on a decision the main advisor is weighing, from a model of a different vendor when one is available. The main advisor starts it with the question and neutral facts, reveals its options in the same session after a blind answer, and on request asks it to diverge.
+description: Gives a second, independent opinion in a fresh session on a decision the main advisor is weighing. The main advisor starts it with the question and neutral facts, reveals its options in the same session after a blind answer, and on request asks it to diverge.
 ---
 # Second opinion
 

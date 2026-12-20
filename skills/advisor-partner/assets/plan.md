@@ -59,7 +59,20 @@ Not required at `normal`; at `long`, offer `case-breakdown` when the change has 
 ## Implementation
 - <choice>
 - Agent or model per role: <slot>: <agent or model (tier); or UNCONFIRMED>
+- PR round budget: <confirmed value or fix-loop default>
+- Per-thread cap: <fixed value from the fix-loop rule>
 - Quality: <prototype | usable | solid (or "default, not chosen") | polished>; deadline: <YYYY-MM-DD or "no deadline">
+- Parallelism level: <confirmed level and whether per-lens reviews run in parallel>
+- Lenses: <confirmed lens slugs>
+- Added lenses: <lens slugs explicitly added at Confirm, or none>
+
+## Lens removals
+
+Record each removal under the rule in `agents/skills/case-breakdown/references/selection.md`. Write `none` when there are no removals.
+
+| Lens | Risk accepted | Date |
+|---|---|---|
+| <lens slug> | <accepted risk> | <YYYY-MM-DD> |
 
 ## Resume
 Point to files, never copy; no secrets; mark any omission `[omitted: <kind>]`.

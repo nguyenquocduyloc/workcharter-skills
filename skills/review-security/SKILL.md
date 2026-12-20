@@ -11,7 +11,7 @@ compatibility: Requires a project generated from workcharter, including its work
 
 Use this for changes that add inputs, trust boundaries, secrets, dependencies, permissions or user-facing surface. It is a focused review, not a substitute for the repo's tests.
 
-1. Read the brief and the diff. Map what the change adds or alters: inputs, data flows, trust boundaries, secrets, dependencies, permissions and error paths.
+1. Read the brief and the diff. Map what the change adds or alters: inputs, data flows, trust boundaries, secrets, dependencies, permissions and error paths (following `agents/skills/case-breakdown/references/lens-trust.md` and every method it triggers; see `agents/skills/case-breakdown/references/method-refute-or-promote.md` for static proofs and unresolved safety or data-loss holds).
 2. Compare against the threat model in `docs/security/`. If the change adds surface the model does not cover, update the model. If `docs/security/` does not exist (the `security` module was cut), skip this step and say so in `security-review.md`.
 3. Look for the common failures:
    - untrusted input reaching a shell, query, path or template;
