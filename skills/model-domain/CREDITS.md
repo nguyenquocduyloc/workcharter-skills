@@ -18,16 +18,16 @@ The adaptation keeps the active discipline: challenge terms, sharpen fuzzy langu
 edge-case scenarios, cross-check the code, record terms as they settle, and offer a decision record
 only when it passes three tests. The rest changed for workcharter:
 
-- Glossary location: `docs/dev/reference/glossary.md` in a workcharter project, with a lazily
-  created root `GLOSSARY.md` fallback outside one. The upstream single- and multi-context layouts and
+- Glossary location: the existing project glossary, with a lazily created root **GLOSSARY.md**
+  fallback. The upstream single- and multi-context layouts and
   `GLOSSARY-MAP.md` are dropped.
 - Role routing: in a project with roles, the advisor records settled terms in the `## Terms` section
   of its advisor plan, the brief carries them, and the orchestrator updates the glossary. A research
   agent using `research-question` proposes outside-to-project term mappings in its research output.
   Without roles, the skill edits the glossary directly.
-- Decision records: the upstream `docs/adr/` format is replaced by the project's `record-decision`
-  skill, used only when a decision is hard to reverse, surprising without context and the result of a
-  real trade-off.
+- Decision records: the upstream ADR folder is replaced by the optional `record-decision` skill
+  or a decision summary in the handoff. Both require a decision that is hard to reverse, surprising
+  without context and the result of a real trade-off.
 - The body is rewritten within the 40-line skill limit, in tool-neutral words, and adds the
   untrusted-data boundary and the secret and private-data guardrail.
 

@@ -10,7 +10,7 @@ Use this when a procedure should become a skill. A skill is a procedure: not a f
 2. Read `references/checklist.md` for the front matter and the quality rules.
 3. Create the folder `<name>/SKILL.md` in the project's skills folder. The name is lowercase letters, digits and single hyphens, and equals the folder name.
 4. Write the description first. It says what the skill does and when to use it; it is the only text an agent sees before it loads the body.
-5. Write the body in about 40 lines: ordered steps, how to verify the result, and when to stop and ask. Say who uses it only if the steps differ by role; the role charters list the skills they use.
+5. Write ordered steps, explain how to verify the result, and say when to stop and ask. Say who uses it only if the steps differ by role; the role charters list the skills they use.
 6. Move long detail, templates and commands to `references/`, `scripts/` or `assets/`, linked relative to the skill folder, so the skill stays portable.
 7. Write for any agent: no tool's invocation syntax and no secret or personal path in the skill. If the steps need this repo's work tracker, say so with `metadata.requires: work-tracker` and write them concretely; otherwise keep them neutral.
 8. A skill that changes shared state or spends money gets `metadata.invocation: user`, and the user approves it, unless an agent role must start it and its own steps hold the gate (`merge-work`).
@@ -20,7 +20,7 @@ Use this when a procedure should become a skill. A skill is a procedure: not a f
 
 - The check passes, and every item in `references/checklist.md` holds.
 - Starting from the description alone, an agent can tell when to use the skill.
-- The body fits in about 40 lines, and every link resolves from the skill folder.
+- The body and references meet the token budgets in the checklist, and every link resolves from the skill folder.
 
 ## Stop and ask
 

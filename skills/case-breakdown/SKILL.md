@@ -6,6 +6,10 @@ description: Canonical lens and method catalog plus case table for planning, bui
 
 Canonical catalog of lenses and trigger-gated methods for planning, builder self-review, and independent review.
 
+Use the project brief, plan or draft and its approval point. Without a formal Confirm step, treat the requester's approval of the plan as Confirm. Apply project review policy when supplied (optional integration: project-review-policy). Otherwise use the local lenses, methods and quality levels, and note that no project policy was available.
+
+Outside a repository, use the last approved copy and its governing rules as the trusted baseline. Compare them with a dated copy of the proposed revision for branch and diff checks. Give that exact revision to a named independent reviewer and record the effective quality level, findings and disposition in the review report. Run applicable checks on that revision and give the user their results as gate evidence. Name missing evidence and apply the decision table. Keep held work unapproved and fallback work draft for separate review. Honor every applicable project trust, security and approval gate.
+
 ## Planning (before Confirm)
 
 1. Open [selection](references/selection.md) and sweep every lens's observable trigger once before investigating to decide which lenses and methods to load.

@@ -1,12 +1,8 @@
 # Question families (only in `hardcore` and `extreme`)
 
-Load this file only when the intensity is `hardcore` or `extreme`; in `normal` and `long` it stays unread. The examples are deliberately generic: they fit a house renovation, a course or a policy as well as a program, so reword them to the subject.
+Load this file only at `hardcore` or `extreme`. Walk the families in this order using the [frontier rounds and question formats](components/advisor-rounds.md). Adapt each example to the user's field.
 
-The families steer what you research and check; they are not a script of questions for the user. The examples below prompt your own research and are not text to send. Every question a family produces is written in the usual format of [modes](modes.md): a clarifying question with lettered readings and no recommendation, or a decision question with researched options and a marked recommendation. The two open outcome questions of [modes](modes.md) are asked as usual. Do the research behind a family yourself first.
-
-Technical design, which the `hardcore` rule of [modes](modes.md) covers, is technique, flow and architecture — how the result is built or arranged: in software, its structure, data, interfaces and tooling; elsewhere, its structure, method, materials or format. What the result is for, what it says and who it serves are not technical design: they follow the owner-decision filter as usual.
-
-Walk the nine families in this order, as frontier rounds ([modes](modes.md)). A family the earlier answers or your research already settled needs no question: say so in one line and go on.
+Ask at least one question in every family unless the user already answered that family in their own words. Cite the earlier answer by question ID or message in the plan when you reuse it. Research informs the question and never satisfies a family on its own. Keep each family's coverage row open until it records a user answer and its source. Treat blank questions and answers as missing. The two open outcome questions still apply.
 
 1. **Framing.** Purpose: name the problem, who has it and what the work is for, before any solution.
    - What happens today, and why is that not good enough?
@@ -24,11 +20,11 @@ Walk the nine families in this order, as frontier rounds ([modes](modes.md)). A 
    - What are the two or three most important things someone does with it, step by step?
    - What happens when a step fails or an input is wrong?
    - What is the smallest version that still serves the main flow?
-5. **Options and trade-offs.** Purpose: research the real alternatives, including the do-nothing option and any existing solution, then put the choice among them to the user.
-   - Which of these researched alternatives do you choose, given what each gives up? (decision question, with a recommendation)
+5. **Options and trade-offs.** Purpose: research the real alternatives, including the existing way or do-nothing baseline, then ask the user about provisional preferences for the later Method Confirm.
+   - Which of these researched alternatives should we compare further, given what each gives up? (provisional decision question, with a recommendation)
    - Should an existing solution that covers most of it be accepted, or must the result fit exactly? (clarifying)
    - Is the cheapest option to change later worth a higher cost now? (decision question)
-6. **Devil's advocate and rabbit holes.** Purpose: attack the leading option yourself and find the parts likely to swallow time, then ask the user only about what the findings change.
+6. **Devil's advocate and rabbit holes.** Purpose: attack the leading option yourself and find the parts likely to swallow time, then ask the user what the findings change.
    - Research found these ways the plan could fail: which should it guard against first? (decision question, the failure modes as options)
    - Which failure would you not forgive, whatever else is gained? (clarifying)
    - If the least understood part overran, would you cut it, extend the budget or stop? (decision question)

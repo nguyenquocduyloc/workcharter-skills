@@ -1,10 +1,12 @@
 # Domain checklist: design and UX
 
-Load when the objective is how something looks, reads or is used: interfaces, flows, documents, visual identity. It feeds your research and your questions; it never replaces them. Who decides stays as `agents/protocols/escalation.md` sets it.
+Load when the objective is how something looks, reads or is used: interfaces, flows, documents, visual identity. It feeds your research and your questions; it never replaces them. Follow the selected intensity's question rules.
 
 ## Key questions to settle
 
 - Who uses it, in what situation, on what device or medium, and with what ability or constraint?
+- Which details must be legible at each viewing distance and in grayscale or photocopies? What weather or wear must it withstand outdoors?
+- Which production defects should the maker check for, such as generated-image artifacts or text clipped during export?
 - What is the one task it must make easy, and what does failure look like for the end user?
 - Is there an existing design system, brand guide or convention to follow, or is this a first decision?
 - What must be accessible, and to which level of standard?
@@ -31,7 +33,7 @@ Load when the objective is how something looks, reads or is used: interfaces, fl
 
 ## Builder skill to look for
 
-A skill of the kind that helps a builder produce interface code, layouts or documents to a stated design system, or audit an existing one for accessibility. Third-party design skills vary widely, so vet each one before you recommend it, and record the source, revision, author and license you checked. Installing a third-party skill runs someone else's code (and possibly hooks) in the user's environment, so it is a risky choice under escalation "Other decisions" ("Costly or risky"): the user decides it, after the vetting. Check:
+A skill of the kind that helps a builder produce interface code, layouts or documents to a stated design system, or audit an existing one for accessibility. Third-party design skills vary widely, so vet each one before you recommend it, and record the source, revision, author and license you checked. Installing a third-party skill runs someone else's code (and possibly hooks) in the user's environment, so it is a costly-to-reverse choice. The user decides after vetting. Check:
 
 - **Size**: how much text it loads on every use; a large body costs every session that loads it.
 - **Hooks**: whether it installs hooks that run at install time or when a session stops; do not recommend one that runs commands the user did not ask for.

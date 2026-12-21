@@ -16,11 +16,11 @@ Triggers: [cold-reader](method-cold-reader.md), [scenario-tracing](method-scenar
 
 ## Reviewer verification
 
-- At Tiers 1 and 2, verify or reuse the once-per-PR `cold-reader` comparison from Mechanical checks before passing.
+- At Tiers 1 and 2, verify or reuse the triggered comparisons from Mechanical checks before passing.
 - Trace realistic user/agent scenarios against changed prose to catch ambiguous conditionals or dead links.
 
 ## Mechanical checks
 
-- Run [cold-reader](method-cold-reader.md) once per pull request at every tier on rule, doc, or skill text edits (Tier 0: builder or orchestrator before finishing; Tiers 1–2: reviewer before the first review, reusing the comparison on fixes).
+- Run the comparison methods triggered by [selection](selection.md#review-methods).
 - Run deterministic retired-term grep and link/format checks across changed docs and templates.
 - Run [scenario-tracing](method-scenario-tracing.md) and [rule-consistency-audit](method-rule-consistency-audit.md) on rule/doc/skill edits.

@@ -30,7 +30,7 @@ Every triggered lens applies unless removed by the owner at planning (Confirm) w
 - At planning (Confirm), the owner may remove a triggered lens only with a risk acceptance recorded in the plan that names the lens, the risk accepted, and the date. Removal takes effect prospectively from that decision onward.
 - A lens the owner adds in the plan applies like a triggered lens (carried in briefs and loaded across case-breakdown, builder self-review, and review), with its own disposition recorded as `added by owner (<plan reference>)`.
 - The five core areas (core lenses) can never be removed by risk acceptance and are never skipped for any reason.
-- At Tier 2, or when the brief's Security review line is `required`, the security pass (`review-security`) and the `trust` lens can never be removed by risk acceptance and are never skipped for any reason.
+- At Tier 2, or when the brief's Security review line is `required`, the security pass in the [trust lens](lens-trust.md#reviewer-verification) and the `trust` lens can never be removed by risk acceptance and are never skipped for any reason.
 - Only the owner removes a lens, and only through the plan.
 - An agent never removes or skips a triggered lens, for budget or any other reason.
 - A removal covers only the change the risk acceptance describes; if later work triggers the lens on code the acceptance does not cover, the lens applies unless the owner extends the acceptance in the plan.
@@ -53,6 +53,10 @@ Each indented route triggers the lens it is listed under and supplements the rou
 - `use` ([lens-use](lens-use.md)): triggers when the change produces human-facing artifacts, docs, messages, workflows or interfaces, or affects comprehension, accessibility or exclusion (including people affected who never interact with the result).
 - `engineering` ([lens-engineering](lens-engineering.md)): triggers when the change adds or restructures code, templates, configuration, scripts or developer workflows, affecting modularity, duplication, ease of future change, or developer experience (running, debugging, setup).
 - `operations` ([lens-operations](lens-operations.md)): triggers when the change depends on external services, tools, people or quotas, involves timing, ordering, concurrency or staleness, affects performance, cost, latency or resource use, changes compatibility with existing consumers, includes irreversible steps, or needs detection, audit trails or recovery.
+
+## Review methods
+
+Use the [quality-level decision table](components/quality-levels.md) to select [tester](method-tester.md) and [cold-reader](method-cold-reader.md). Also run the cold reader when the project's review policy or same-model Tier 2 rule requires it. Before the first review, the reviewer coordinates the methods. At Tier 0 the builder or orchestrator coordinates them before finishing.
 
 ## Disposition record and interaction check
 

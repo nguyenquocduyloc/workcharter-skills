@@ -1,6 +1,6 @@
 # Progress report rules
 
-This reference makes `progress-report` standalone. In a workcharter project, it reads an advisor plan in `work/plans/` (created from `advisor-partner`), the run's decision log when used inside a `grant` or `grant-authority` run, and forge or file state. Installed alone, without the advisor or a workcharter project, it works from any written plan file the user points to; there is no question queue and no merge guard.
+Use any written plan with weighted Todo lines and evidence you can inspect.
 
 ## Read-only boundary
 
@@ -12,11 +12,11 @@ This reference makes `progress-report` standalone. In a workcharter project, it 
 ## Plan and Todo validation
 
 - **Plan with no Todo section:** any advisor plan can be checked, including an Explain plan. If the plan has no `## Todo` section (or no Todo lines inside it), report that there is nothing to measure and stop without computing a table or percentage.
-- **Weights set at Confirm:** each Todo line carries a numeric percentage weight set at Confirm (for example `- [ ] 40% <task> — evidence: <merged pull request with green CI, or delivered file>`), and the weights across all Todo lines sum to 100.
+- **Confirmed weights:** each Todo line carries a numeric percentage weight agreed when the plan is approved (for example `- [ ] 40% <task> — evidence: <merged pull request with green CI, or delivered file>`), and the weights across all Todo lines sum to 100.
 - **Invalid or missing weights:** if any Todo line has no weight (or a non-numeric/negative weight), or if the weights do not sum to 100:
   - report the problem at the top of the report;
   - compute nothing as a percent (omit or mark the overall percentage as not computed);
-  - recommend fixing the weights at the next Confirm.
+  - recommend confirming corrected weights with the plan owner.
 
 ## Evidence verification and statuses
 
@@ -36,12 +36,12 @@ Each Todo row takes one of three statuses: `done`, `in progress`, or `open`.
 
   `| task | weight | status | evidence | decided for the user | next step |`
 
-- **`decided for the user`:** list any decisions the agent took for the user on that task, taken from the plan's `Advisor-decided` section and, inside a grant run, from the run's decision log (unexpected reversible choices with their reasons). Use `none` when no agent decision applies to that task.
+- **`decided for the user`:** list any documented decisions the agent took for the user on that task, with their reasons. Use `none` when no documented agent decision applies to that task.
 - **`next step`:** state what remains for that task (`none` when `done`; what is missing or waiting on review, CI, merge or decision when `in progress` or `open`).
 - **In progress apart:** below or beside the table, show in-progress work in a separate **In progress (not counted)** list so active branches or open pull requests stay visible without inflating completion.
 - **Overall percentage:** when every Todo line has a weight and the weights sum to 100, report the overall percentage as the sum of the weights of `done` lines with verified evidence.
 
-## Standalone and grant-run use
+## Optional integrations
 
-- **Installed alone:** when installed without `advisor-partner` or a workcharter project, the skill needs no question queue and no merge guard. Read whichever written plan file the user points to, verify forge or local file evidence directly, and output the report.
-- **Inside a grant run:** both `grant` and `grant-authority` include this `progress-report` table (and overall percentage) in their morning report at the end of a run, and their Done section follows this evidence rule for plan Todo lines (a merged pull request with green CI, or a delivered file; a commit or a check result alone leaves the line `in progress`). Populate `decided for the user` from the plan's `Advisor-decided` section and the run's decision log.
+- If the plan has an `Advisor-decided` section, read it. Inside a grant run, include decisions from its log when available (optional integration: grant-authority). If the log is unavailable, use the plan and say the grant log was unavailable when it was expected.
+- If forge access is unavailable (optional integration: forge), verify local delivered files directly. For any line that relies on forge evidence, report that the forge is unavailable and leave that evidence unverified. Keep those lines in the report. Count only verified lines toward completion and keep the original weights.
