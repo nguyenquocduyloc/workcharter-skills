@@ -18,8 +18,8 @@ Triggers: [stride-trust-boundary](method-stride-trust-boundary.md), [adversarial
 
 ## Reviewer verification
 
-- Apply `agents/skills/review-security/SKILL.md` only at Tier 2 or when the brief marks Security review `required` (standalone fallback when that skill is absent: map new inputs, trust boundaries, secrets, authorization, and dependencies; inspect error paths for leaks); at other tiers when not required, run Mechanical checks below without the formal security pass.
-- Hold approval on any unresolved credible safety or data-loss concern even when a runnable exploit is unsafe; name secrets by location only.
+- At Tier 2 or when the brief marks Security review `required`, use `agents/skills/review-security/SKILL.md` (optional integration: review-security) if available. Otherwise map new inputs, trust boundaries, secrets, authorization and dependencies. Inspect error paths for leaks. Follow any project approval gates. At other tiers when not required, run Mechanical checks below without the formal security pass.
+- Route safety and data-loss findings through the [quality-level decision table](components/quality-levels.md). Name secrets by location only.
 
 ## Mechanical checks
 

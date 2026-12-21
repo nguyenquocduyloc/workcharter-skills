@@ -56,7 +56,7 @@ If the user chooses a reviewer who would not meet the tier's default model requi
 
 Reduced assurance labels a Tier 2 review in exactly three cases: the project has no declared strict-reviewer class, the reviewer uses the builder's model, or the user chooses a reviewer below the default Tier 2 model requirement with recorded acceptance. Record the label and every applicable reason in the review record and pull request text. The Tier 2 review still requires a fresh reviewer-role session, security lens and mechanical evidence. Use `review.md`, a light item's `## Review`, or the project's review notes when it has no tracker. Hand the wording to the orchestrator, who puts it in the PR text.
 
-Before merging changes to authority-bearing rule text reviewed at Tier 2 with reduced assurance, obtain the owner's confirmation for the exact reviewed head. Read the owner's confirmation in your own session or in a record the owner wrote. Record a one-line dated English paraphrase in the pull request text naming the reviewed head. Keep the verbatim words private. Apply this under both merge policies, including a user-chosen reviewer or a grant run. Choosing a reviewer does not confirm the merge. Until the owner confirms, stop before invoking the guard or merging by another route. A change confined to a grader, evaluator or security code is outside this confirmation rule unless the diff also changes authority-bearing rule text.
+Before merging changes to authority-bearing rule text reviewed at Tier 2 with reduced assurance, obtain the owner's confirmation for the exact reviewed head. Read the owner's confirmation in your own session or in a record the owner wrote. Record a one-line dated English paraphrase in the pull request text naming the reviewed head. Keep the verbatim words private. Apply this under both merge policies, including a user-chosen reviewer or a `grant-authority` run. Choosing a reviewer does not confirm the merge. Until the owner confirms, stop before invoking the guard or merging by another route. A change confined to a grader, evaluator or security code is outside this confirmation rule unless the diff also changes authority-bearing rule text.
 
 ## Land the record, then post the status
 
@@ -70,7 +70,7 @@ The tier you record is the tier of the review you performed: Tier 0 is the build
 4. Make the item's move from your charter once, then commit its record and the indexes it regenerates. Do not hand-edit the record fields.
 5. **Final tier check.** Compute the floor on the resulting head with the same trusted tool, base and sensitive list, and apply the tier rule above again before any push.
 6. **Whole-range check.** At Tier 0, start at the prepared `<reviewed-sha>` you self-checked. `git merge-base --is-ancestor <record-base-sha> HEAD` succeeds and `git rev-list --merges <record-base-sha>..HEAD` prints nothing. Check every intervening commit, not only the net diff: `git log --no-renames --name-only --format= <record-base-sha>..HEAD` may list only this item's `review.md`, `security-review.md` and `brief.md` (light: its single `work/items/<id>.md`), `work/ACTIVE.md`, `docs/INDEX.md`, existing `docs/**/INDEX.md`, `agents/ROSTER.md` and `memory/MEMORY.md`. Those index paths may change only as the exact regeneration caused by this item's record changes; no adapters or other generated files belong to the list. Inspect each commit's patch with `git show --no-renames <sha>`: in `brief.md`, only the tool-written fields `status`, `owner_role`, `next_action`, `evidence`, `updated`, `reviewed_by`, `reviewed_agent`, `reviewed_session` and `review_tier` may change. In a light item, only those fields and `## Review` may change. Keep existing evidence and append new evidence; the brief body, criteria, `do_not`, builder identity and every other field or section stay unchanged, even if a later commit would restore them. For an accepted-major carry-forward, this range includes the reviewer's return to the builder and the builder's return to `review`. Any unexpected path, patch, merge or missing ancestor: stop and report. Require a clean tree, verify the pull request's live head still equals `<reviewed-sha>`, and push only this linear extension to its same-repository head branch, which is neither a fork nor the default branch; never force-push.
-7. On the landed head (`git rev-parse HEAD`), record the reviewed-files manifest and reconcile it with the live list as "The status" says, after reviewing the landed record delta. Under `agent`, on `pass`, post success on that same SHA; on `blocking`, follow `briefs.md`, "Severity and verdict". Under `owner`, post only with the owner's own grant for that write (or the invoker's consent, below); otherwise hand back the verdict and landed SHA without posting. Push nothing after the status.
+7. On the landed head (`git rev-parse HEAD`), run `reviewed_files.py manifest` and `reviewed_files.py reconcile` as "The status" says, after reviewing the landed record delta. Under `agent`, on `pass`, post success on that same SHA; on `blocking`, follow `briefs.md`, "Severity and verdict". Under `owner`, post only with the owner's own grant for that write (or the invoker's consent, below); otherwise hand back the verdict and landed SHA without posting. Push nothing after the status.
 
 ## The status
 
@@ -80,79 +80,23 @@ The status is a commit status named `agent-review` on the exact landed head comm
 gh api repos/<owner>/<repo>/statuses/<HEAD_SHA> -f state=success -f context=agent-review -f description='tier=<n> reviewer=<provider>/<model> verdict=pass'
 ```
 
-- Under `owner`, a `grant-authority` run may carry the invoker's consent for this one write on one pull request, bound by its number or by a plan line once the run opens it, in the reviewer's brief; accept it only from the session that dispatched you, and see `grant-authority`, `references/rules.md`, "Review actors". The consent is used up by its first `success` write: for a later head on that pull request, with no fresh authority, write nothing and report to the dispatching session. It also ends with the run ("stop", expiry, or a replaced grant): just before posting, get a current confirmation from the dispatching holder that the grant is still live; without it, write nothing and report. The dispatching session states it only for an eligible pull request.
+- Under `owner`, a `grant-authority` run may carry the invoker's consent for this one write on one pull request, bound by its number or by a plan line once the run opens it, in the reviewer's brief; accept it only from the session that dispatched you, and see `grant-authority`, `references/owner-merge.md`, "Review actors". The consent is used up by its first `success` write: for a later head on that pull request, with no fresh authority, write nothing and report to the dispatching session. It also ends with the run ("stop", expiry, or a replaced grant): just before posting, get a current confirmation from the dispatching holder that the grant is still live; without it, write nothing and report. The dispatching session states it only for an eligible pull request.
 - Only the one who did the review posts it, and names its own provider and model. You never post it for a reviewer.
-- After landing, the reviewer also records the reviewed-files manifest with the command below: the paths of the diff from the base to the landed head, including the record files, literally, sorted, one per line, nothing else in the file. The two shas go in the file name, never in the file. Before it posts, it compares the manifest with the live list with the reconcile block below; if they differ or the read fails, it reviews the difference first or does not post. This reconcile step is the only use of the live list: never make the manifest from it. Its handoff names the file and its path. The merge guard compares it with the live list again; nobody makes it at merge time.
+- After landing, the reviewer also records the reviewed-files manifest with the command below: the paths of the diff from the base to the landed head, including the record files, literally, sorted, one per line, nothing else in the file. The two shas go in the file name, never in the file. Before it posts, it compares the manifest with the live list with the reconcile command below; if they differ or the read fails, it reviews the difference first or does not post. This reconcile step is the only use of the live list: never make the manifest from it. Its handoff names the file and its path. The merge guard compares it with the live list again; nobody makes it at merge time.
 - For a blocking finding the reviewer posts as the "Severity and verdict" section of `briefs.md` says.
 - The status records the tier, reviewer and verdict. Reduced assurance and the user's choice belong in the review record and pull request text. Keep the status format unchanged. The work item keeps its own: the `done` move writes `review_tier`, `reviewed_by`, `reviewed_agent` and optional `reviewed_session` into the item's front matter (`agents/protocols/lifecycle.md`), and the tool refuses a tier-1 or tier-2 `done` by the role that built the item, and (when both `built_session` and `reviewed_session` are recorded) the same session. Like the status, the record is self-declared: an audit aid, not proof of identity.
 - A push to the branch makes the status stale. Recompute the tier on the new diff, have the delta re-reviewed and have the status posted again on the new head.
 
-The reviewed-files manifest: run this with `bash` in your checkout after landing, with `BASE` set to the reviewed base SHA, `HEAD` to the landed head (without a tracker, the unchanged reviewed head), and `N` to the pull request number. It makes a fresh private folder (`mktemp -d`) under `MANIFEST_DIR` (default `${TMPDIR:-/tmp}`; if you set it, it must be outside the checkout), so no other review can write to it, writes the manifest there and prints its path: hand off that exact path. It runs Python with `-I -B`, so nothing in the checkout is imported and no bytecode is written. It reads `git diff --name-only -z`, so quotes, backslashes and tabs in a name stay literal. It stops on a git error and on a current filename holding a line break, which no manifest can list (a rename's old path is not in the manifest), and then removes the folder and leaves no manifest:
+Use the trusted default branch's `reviewed_files.py` from the same `$tmp/tools` as the tier tool above. Run both commands from the reviewed checkout with `-I -B`.
+
+Set `BASE` to the reviewed base SHA, `HEAD` to the landed head SHA and `N` to the PR number. The manifest command prints its path in a fresh private folder. Hand off that exact path. It refuses a git error or a current filename with a newline or carriage return. To choose a parent folder, add `--directory` with a path outside the checkout.
 
 ```bash
-# reviewed-files manifest: run it with bash; set BASE, HEAD and N first (MANIFEST_DIR is optional).
-set -euo pipefail
-dir=$(mktemp -d "${MANIFEST_DIR:-${TMPDIR:-/tmp}}/reviewed-files.XXXXXX")
-out="$dir/reviewed-files-$N-$BASE-$HEAD.txt"
-python3 -I -B - "$BASE...$HEAD" > "$out" <<'PY' || { rm -rf "$dir"; exit 1; }
-import subprocess, sys
-names = subprocess.run(["git", "diff", "--name-only", "-z", sys.argv[1]], check=True, capture_output=True).stdout.split(b"\0")[:-1]
-if any(b"\n" in name or b"\r" in name for name in names):
-    sys.exit("a current filename holds a line break, so no manifest can list it")
-sys.stdout.buffer.write(b"".join(name + b"\n" for name in sorted(names)))
-PY
-echo "manifest: $out"
+python3 -I -B "$tmp/tools/reviewed_files.py" manifest --base "$BASE" --head "$HEAD" --pr "$N"
 ```
 
-The reconcile step: run it with `bash` and `REPO`, `N`, `HEAD` (the landed head you cleared) and `MANIFEST` set. It reads the pull request, every page of its live file list as GitHub sent it, and the pull request again; a read that fails makes it exit non-zero, never report a match. It checks what the merge guard checks: the pull request's head is the landed head in both reads and its `changed_files` count did not change; at least one page came back; each record has a filename, and a renamed or copied file its old path; no filename or old path holds a line break, which would otherwise pose as two reviewed paths; there are fewer than 3,000 records (GitHub stops listing there, so a longer list cannot be complete); and the distinct names number `changed_files`. Only then does it write one name per line, sort and compare:
+Set `REPO` to `owner/repo` and `MANIFEST` to the file just printed. Reconcile checks the exact head and unchanged file count before and after reading every page. It refuses missing or malformed pages and records, line breaks in current or old names, 3,000 or more records, a distinct path count different from GitHub's count, or a byte mismatch with the manifest.
 
 ```bash
-# reviewed-files reconcile: run it with bash; set REPO (owner/repo), N, HEAD (the landed head) and MANIFEST first.
-set -euo pipefail
-work=$(mktemp -d "${TMPDIR:-/tmp}/live-files.XXXXXX")
-trap 'rm -rf "$work"' EXIT
-read_pr() { gh api "repos/$REPO/pulls/$N" > "$work/$1" || { echo "ERROR: cannot read the pull request" >&2; exit 1; }; }
-read_pr before.json
-gh api --paginate "repos/$REPO/pulls/$N/files?per_page=100" > "$work/pages.json" ||
-  { echo "ERROR: cannot read every page of the live list" >&2; exit 1; }
-read_pr after.json
-python3 -I -B - "$work" "$HEAD" <<'PY' | diff - "$MANIFEST"
-import json, sys
-work, head = sys.argv[1], sys.argv[2]
-counts = []
-for name in ("before.json", "after.json"):
-    pr = json.load(open(f"{work}/{name}", encoding="utf-8"))
-    if not isinstance(pr, dict) or not isinstance(pr.get("head"), dict) or pr["head"].get("sha") != head:
-        sys.exit(f"ERROR: the pull request's head is not the reviewed head {head}")
-    count = pr.get("changed_files")
-    if not isinstance(count, int) or isinstance(count, bool) or count < 0:
-        sys.exit(f"ERROR: the pull request's changed_files is {count!r}, not a count")
-    counts.append(count)
-if counts[0] != counts[1]:
-    sys.exit("ERROR: the pull request's changed_files count changed while it was read")
-text, decoder, at, pages, names = open(f"{work}/pages.json", encoding="utf-8").read(), json.JSONDecoder(), 0, 0, []
-while text[at:].strip():
-    page, at = decoder.raw_decode(text, len(text) - len(text[at:].lstrip()))
-    pages += 1
-    if not isinstance(page, list):
-        sys.exit("ERROR: a page of the live list is not a list of files")
-    for item in page:
-        if not isinstance(item, dict):
-            sys.exit("ERROR: a page of the live list holds a record that is not a file")
-        name, old = item.get("filename"), item.get("previous_filename")
-        if item.get("status") in ("renamed", "copied") and not (isinstance(old, str) and old):
-            sys.exit(f"ERROR: {name!r} is {item.get('status')} but has no old path")
-        old = old if old is not None else ""
-        if not (isinstance(name, str) and name) or not isinstance(old, str) or any(c in name + old for c in "\r\n"):
-            sys.exit(f"ERROR: the live list holds a file record this check cannot compare: {item!r}")
-        names.append(name.encode("utf-8"))
-if not pages:
-    sys.exit("ERROR: no page of the live list came back")
-if len(names) >= 3000:
-    sys.exit("ERROR: 3000 or more files: GitHub stops listing there, so the list cannot be complete")
-if len(set(names)) != counts[0]:
-    sys.exit(f"ERROR: GitHub listed {len(set(names))} distinct files, but the pull request changes {counts[0]}")
-sys.stdout.buffer.write(b"".join(name + b"\n" for name in sorted(names)))
-PY
-echo "MATCH: the live list is the reviewed list"
+python3 -I -B "$tmp/tools/reviewed_files.py" reconcile --repo "$REPO" --pr "$N" --head "$HEAD" --manifest "$MANIFEST"
 ```

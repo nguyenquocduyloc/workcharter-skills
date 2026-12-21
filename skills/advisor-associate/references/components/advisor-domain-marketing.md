@@ -1,6 +1,6 @@
 # Domain checklist: marketing
 
-Load when the objective is how something is described, found, chosen or sold: positioning, messaging, channels, launches. It feeds your research and your questions; it never replaces them. Who decides stays as `agents/protocols/escalation.md` sets it.
+Load when the objective is how something is described, found, chosen or sold: positioning, messaging, channels, launches. It feeds your research and your questions; it never replaces them. Follow the selected intensity's question rules.
 
 ## Key questions to settle
 
@@ -31,4 +31,4 @@ Load when the objective is how something is described, found, chosen or sold: po
 
 ## Builder skill to look for
 
-A skill of the kind that helps a builder draft copy to an approved message, outline a launch plan, or analyse results against a stated measure. Prefer one that keeps claims tied to sources. Vet it with the criteria in [design](design.md) (size, hooks, audit flags, license, scope) before you recommend it. Installing one is the user's decision; vet it first, see design.
+A skill of the kind that helps a builder draft copy to an approved message, outline a launch plan, or analyse results against a stated measure. Prefer one that keeps claims tied to sources. Vet it with the criteria in [design](advisor-domain-design.md) (size, hooks, audit flags, license, scope) before you recommend it. Installing one is the user's decision; vet it first, see design.

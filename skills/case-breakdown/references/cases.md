@@ -7,7 +7,7 @@ Use these exact eight columns in order:
 `ID | Area | Risk | Status | Case | Expected | Enforced | Check`
 
 - IDs are `CB-01`, `CB-02`… They never encode the area and are never reused or renumbered. Keep rows in ID order.
-- Pipes are unpadded, with exactly 8 cells per row. Escape literal pipes (`\|`), including inside code.
+- Pipes are unpadded, with exactly 8 cells per row. Put a backslash before each literal pipe, including inside code.
 - Use `—` for an absent value; never leave a blank cell. Do not add a tally line.
 
 ## Fields and risk
@@ -18,7 +18,7 @@ Use these exact eight columns in order:
 - `Risk`:
   - `high`: irreversible, security, privacy or secrets, authority, money, legal, safety, or material third-party harm.
   - `normal`: covers other material cases.
-- Only blocker or major cases enter the table; the existing severity definition in `agents/skills/orchestrate-work/references/briefs.md` ("Severity and verdict") decides that (standalone fallback when that skill is absent: blocker fails invariants, security, or core correctness; major needs a fix or explicit owner deferral before done; minor is non-blocking).
+- Only blocker or major cases enter the table. Use "Severity and verdict" in `agents/skills/orchestrate-work/references/briefs.md` (optional integration: orchestrate-work) if available. Otherwise use these ranks. A blocker is wrong, unsafe or breaks a rule or contract. A major meets the letter but misses the intent or is fragile. A minor is a small improvement. Apply the [quality-level decision table](components/quality-levels.md) to the result.
 
 ## Statuses
 

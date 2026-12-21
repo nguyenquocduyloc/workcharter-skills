@@ -21,7 +21,7 @@ A skill follows the open Agent Skills format. Only the fields below are allowed 
 - [ ] Opens with what the skill does and when it applies.
 - [ ] Steps are ordered and concrete; verification is a command, a check or an observable result.
 - [ ] Stop conditions are explicit.
-- [ ] About 40 lines; the checker warns above its limit. Detail lives in `references/`.
+- [ ] Aim for 1,000 estimated tokens in the body and 2,000 in each reference. Workcharter's checker reports notes above those budgets. Put detail in `references/`.
 - [ ] No `TODO` placeholders; relative links resolve from the skill folder.
 - [ ] No secret, personal path or machine-specific assumption.
 - [ ] No tool's invocation syntax. A neutral skill has no repo commands; a tracker-bound one (`requires: work-tracker`) names them.

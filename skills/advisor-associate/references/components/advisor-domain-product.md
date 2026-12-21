@@ -1,6 +1,6 @@
 # Domain checklist: product
 
-Load when the objective is what to build, for whom, or in what order. It feeds your research and your questions; it never replaces them. Who decides stays as `agents/protocols/escalation.md` sets it: decision questions reach the user only through the owner-decision filter, and clarifying questions about intent are asked as usual.
+Load when the objective is what to build, for whom, or in what order. It feeds your research and your questions; it never replaces them. Follow the selected intensity's question rules, including clarifying questions about intent.
 
 ## Key questions to settle
 
@@ -25,9 +25,9 @@ Load when the objective is what to build, for whom, or in what order. It feeds y
 - Never present a guess about end users as a finding: mark it `UNCONFIRMED` until evidence backs it.
 - Never skip the do-nothing option or the cost of reversing the choice.
 - Never invent end-user research, quotes or numbers.
-- Never silently add outcomes to the agreed scope; state boundaries and success criteria for each agreed outcome, and escalate scope changes through the owner-decision filter.
+- Never silently add outcomes to the agreed scope; state boundaries and success criteria for each agreed outcome, and escalate scope changes with the user.
 - Never commit scope, price or deadline for the user: those are the user's decisions.
 
 ## Builder skill to look for
 
-A skill of the kind that helps a builder turn a confirmed outcome into a written product requirement, a prioritised backlog or a research summary. Prefer one that asks for the evidence behind each claim. Vet it with the criteria in [design](design.md) (size, hooks, audit flags, license, scope) before you recommend it. Installing one is the user's decision; vet it first, see design.
+A skill of the kind that helps a builder turn a confirmed outcome into a written product requirement, a prioritised backlog or a research summary. Prefer one that asks for the evidence behind each claim. Vet it with the criteria in [design](advisor-domain-design.md) (size, hooks, audit flags, license, scope) before you recommend it. Installing one is the user's decision; vet it first, see design.
