@@ -7,6 +7,8 @@ disable-model-invocation: true
 ---
 # Progress report
 
+Normal-path read: `references/rules.md`
+
 Use this skill when the user wants a read-only progress report on a written plan. It never edits the plan file, never changes the plan's `status`, never checks or unchecks checkboxes, never merges, never pushes, and never writes anything outside its report. Full rules and edge cases live in [rules](references/rules.md).
 
 To start, explicitly ask to run progress-report and name or supply the plan.

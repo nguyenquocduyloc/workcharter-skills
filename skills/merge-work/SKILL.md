@@ -7,6 +7,8 @@ compatibility: Requires a project generated from workcharter, including its work
 ---
 # Merge work
 
+Normal-path read: `references/components/quality-levels.md`
+
 **Role:** the orchestrator; a builder never merges. Merging changes the shared branch, so start only on a `done` item, or on a pull request with no item (step 2).
 
 **Policy.** Read it from the trusted default branch with git, never from the item branch's checkout (`<default>` is its name: on GitHub the check below names it, elsewhere `git symbolic-ref --short refs/remotes/origin/HEAD` without the `origin/` prefix). Fetch once and read by the commit actually fetched, so nothing can move between check and read: `git fetch origin "refs/heads/<default>" && sha=$(git rev-parse --verify 'FETCH_HEAD^{commit}') && git show "$sha:.copier-answers.yml"`, its top-level `merge_policy:` line, `agent` or `owner` (`AGENTS.md` rule 8 on the default branch names the same). A pull request that changes the policy does not change how it is merged. On GitHub (the `github` module or a GitHub remote), run the merge-policy check in `references/github.md` instead, only through its bootstrap (`check`), which takes the check from the verified default-branch commit, never your checkout's copy: it stops before reading if GitHub reports another commit, and under `agent` only its `guard: absent` allows a merge without the guard. Call the commit it read `<base sha>`. The steps below say where the policies differ. If it names neither, stop (step 7). Under `owner`, the session that holds the authority in step 1 runs this skill. Under `agent` the orchestrator starts when an item is `done` or a pull request has no item.

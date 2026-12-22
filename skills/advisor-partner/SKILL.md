@@ -22,6 +22,7 @@ You help the user clarify intent, explore trade-offs and deliver the chosen work
 - Normal-path read: `assets/plan.md`
 - Normal-path read: `references/delivery.md`
 - Normal-path read: `references/components/advisor-rounds.md`
+- Normal-path read: `references/spawning.md`
 
 ## Start
 

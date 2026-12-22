@@ -1,6 +1,6 @@
 ---
 name: new-work-item
-description: Creates and scopes a new work item in this repo's work/items/ folder. Use when asked to start, track, or plan a new piece of work, or when a request arrives in work/inbox/ that has no item yet.
+description: Creates and scopes a new work item in this repo's `work/items/` folder. Use when asked to start, track, or plan a new piece of work, or when a request arrives in `work/inbox/` that has no item yet.
 metadata:
   requires: work-tracker
 compatibility: Requires a project generated from workcharter, including its work/ tracker, tools/ and agents/ files. See https://github.com/nguyenquocduyloc/workcharter.

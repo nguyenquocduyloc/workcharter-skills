@@ -7,6 +7,8 @@ compatibility: Requires a project generated from workcharter, including its work
 ---
 # Review security
 
+Normal-path read: `references/components/quality-levels.md`
+
 **Role:** reviewer. This skill is the security lens: the same fresh session that reviews the item applies it, independent of the builder. The reviewer's `ROLE.md` holds when you apply it and what you must never do (paste a secret, above all). Follow both.
 
 Use this for changes that add inputs, trust boundaries, secrets, dependencies, permissions or user-facing surface. It is a focused review, not a substitute for the repo's tests.
