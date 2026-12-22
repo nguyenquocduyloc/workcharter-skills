@@ -7,6 +7,8 @@ compatibility: Requires a project generated from workcharter, including its work
 ---
 # Review work
 
+Normal-path read: `references/components/quality-levels.md`
+
 **Role:** reviewer. This skill is the method; the reviewer's `ROLE.md` holds the routing (security lens before verdict, where the item goes after, limits). Follow both.
 You must not be the role that built the item; if you were, stop and hand it to a fresh session. (A builder's self-review uses triggered lenses in `case-breakdown` and its charter checks—no `review.md`, no verdict—verifying `Docs to update:` and docs on the branch before handing over.)
 

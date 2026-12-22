@@ -4,6 +4,8 @@ description: Canonical lens and method catalog plus case table for planning, bui
 ---
 # Case breakdown
 
+Normal-path read: `references/selection.md`
+
 Canonical catalog of lenses and trigger-gated methods for planning, builder self-review, and independent review.
 
 Use the project brief, plan or draft and its approval point. Without a formal Confirm step, treat the requester's approval of the plan as Confirm. Apply project review policy when supplied (optional integration: project-review-policy). Otherwise use the local lenses, methods and quality levels, and note that no project policy was available.

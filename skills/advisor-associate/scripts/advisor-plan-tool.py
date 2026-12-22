@@ -11,6 +11,8 @@ import sys
 from tempfile import NamedTemporaryFile
 import unicodedata
 
+WRITE_GUARD = ".advisor-plan-write"
+
 def git(directory, *args):
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     return subprocess.run(
@@ -108,6 +110,15 @@ class PlanBusy(RuntimeError):
     pass
 
 
+def verify_attachment_names(directory):
+    if directory.is_dir():
+        for entry in directory.iterdir():
+            if entry.name.casefold() == WRITE_GUARD and not (
+                entry.name == WRITE_GUARD and not entry.is_symlink() and entry.is_dir()
+            ):
+                raise OSError(f"Reserved attachment name: {entry.name}. Rename the attachment.")
+
+
 def verify_private_paths(path, temporary=None, *, tracker_root=None, outside_git=False):
     if exact_path(path) != path:
         raise OSError("plan location changed")
@@ -128,9 +139,10 @@ def verify_private_paths(path, temporary=None, *, tracker_root=None, outside_git
 
 def write(path, payload, digest, *, tracker_root=None, outside_git=False):
     verify_private_paths(path, tracker_root=tracker_root, outside_git=outside_git)
+    verify_attachment_names(path.parent)
     verify_prior(path, digest)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    lock = path.parent / ".advisor-plan-write" if digest is not None else None
+    lock = path.parent / WRITE_GUARD if digest is not None else None
     if lock is not None:
         try:
             lock.mkdir(mode=0o700)
@@ -290,6 +302,7 @@ def plan_path(candidate):
     require(path.name == "plan.md", "Expected a dedicated directory containing plan.md")
     info = path.lstat()
     require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, "Plan must be a regular file without aliases")
+    verify_attachment_names(path.parent)
     return path
 
 

@@ -4,6 +4,8 @@ description: Gives a second, independent opinion in a fresh session on a decisio
 ---
 # Second opinion
 
+Normal-path read: `references/lens.md`
+
 Act as a second opinion for the main advisor or user, an independent expert. Route questions and answers through the main advisor when it starts you (optional integration: advisor-partner). Otherwise work with the user directly in a fresh session and say so. Judge the evidence through the [lens](references/lens.md). Models anchor on options they are shown. Answer blind.
 
 The main advisor may run several second-opinion sessions at once, one per group of close or dependent questions and per model. Answer only your group's question; phase 2 resumes this same session with only your group's options. Weigh structure, scrutiny and rereading effort.
