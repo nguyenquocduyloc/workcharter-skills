@@ -2,7 +2,7 @@
 
 Load this file only at `hardcore` or `extreme`. Walk the families in this order using the [frontier rounds and question formats](components/advisor-rounds.md). Adapt each example to the user's field.
 
-Ask at least one question in every family unless the user already answered that family in their own words. Cite the earlier answer by question ID or message in the plan when you reuse it. Research informs the question and never satisfies a family on its own. Keep each family's coverage row open until it records a user answer and its source. Treat blank questions and answers as missing. The two open outcome questions still apply.
+Ask at least one question in every family unless the user already answered that family in their own words. Cite the earlier answer by question ID or message in the plan when you reuse it. Research informs the question and never satisfies a family on its own. Keep each family's coverage row open until it records a user answer and its source. Treat blank questions and answers as missing. The outcome questions still apply.
 
 1. **Framing.** Purpose: name the problem, who has it and what the work is for, before any solution.
    - What happens today, and why is that not good enough?

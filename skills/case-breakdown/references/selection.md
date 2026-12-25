@@ -56,7 +56,7 @@ Each indented route triggers the lens it is listed under and supplements the rou
 
 ## Review methods
 
-Use the [quality-level decision table](components/quality-levels.md) to select [tester](method-tester.md) and [cold-reader](method-cold-reader.md). Also run the cold reader when the project's review policy or same-model Tier 2 rule requires it. Before the first review, the reviewer coordinates the methods. At Tier 0 the builder or orchestrator coordinates them before finishing.
+Use the [quality-level decision table](components/quality-levels.md) to select [tester](method-tester.md) and [cold-reader](method-cold-reader.md). Also run the cold reader when the project's review policy or same-model Tier 2 rule requires it. Before the first review, the reviewer coordinates the methods. At Tier 0, where only `polished` asks for them, the builder or orchestrator coordinates them before finishing.
 
 ## Disposition record and interaction check
 

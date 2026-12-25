@@ -23,7 +23,7 @@ Use this for changes that add inputs, trust boundaries, secrets, dependencies, p
    - dependencies with known vulnerabilities or unexpected install scripts, or a new package that is not in the registry or not the intended name (typosquatting, a hallucinated package);
    - personal data collected, logged or kept without a reason.
 4. Create `security-review.md` with `python3 tools/item_file.py <id> security-review`, then fill it: findings ranked blocker, major or minor under the severity scale in `review-work`, each with impact, evidence and a recommended fix. If the file already exists (the item came back for a second look), add a dated section to it: the tool will not overwrite it.
-5. If a finding needs the human (risk acceptance, disclosure, spend), raise it as `agents/protocols/escalation.md` says, with a recommendation and the cost of guessing wrong.
+5. If a finding needs the human (disclosure, spend, a decision over a block), raise it as `agents/protocols/escalation.md` says, with a recommendation and the cost of guessing wrong. Name who is harmed, how and how likely. A decision over a block changes no verdict: see “When the person decides over a block” in the file step 6 links.
 6. Report; do not fix. The reviewer applies the [quality-level decision table](references/components/quality-levels.md).
 
 ## Verify
@@ -36,5 +36,5 @@ Use this for changes that add inputs, trust boundaries, secrets, dependencies, p
 ## Stop and ask
 
 - The quality-level decision table calls for a hold.
-- A finding needs disclosure or risk acceptance.
+- A finding needs disclosure or the human's decision.
 - The change needs production access or spend to verify, or you cannot tell whether the behavior is intended.

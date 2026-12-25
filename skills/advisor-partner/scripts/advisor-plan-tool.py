@@ -90,7 +90,9 @@ def exact_path(candidate):
             mode = entry.lstat().st_mode
         except FileNotFoundError:
             break
-        if stat.S_ISLNK(mode) or os.fsencode(entry.name) not in os.listdir(os.fsencode(entry.parent)):
+        if stat.S_ISLNK(mode):
+            raise OSError(f"{entry} is a symlink; use the real path {os.path.realpath(path)}")
+        if os.fsencode(entry.name) not in os.listdir(os.fsencode(entry.parent)):
             raise OSError("filesystem alias")
     return path.resolve()
 
@@ -147,7 +149,8 @@ def write(path, payload, digest, *, tracker_root=None, outside_git=False):
         try:
             lock.mkdir(mode=0o700)
         except FileExistsError as error:
-            raise PlanBusy("Plan directory has an active write guard") from error
+            raise PlanBusy("Plan directory has an active write guard. If an interrupted update left an empty "
+                           f"{WRITE_GUARD} directory, remove it only once the writer has stopped") from error
     temporary = None
     try:
         with NamedTemporaryFile(dir=path.parent, suffix=path.suffix, delete=False) as file:
@@ -180,6 +183,7 @@ def save(args):
     except OSError:
         root = None
     payload = sys.stdin.buffer.read()
+    remind(payload)
     name = Path(slug) / "plan.md"
     candidates = []
     if requested is not None:
@@ -234,6 +238,35 @@ ENTRY = {
 }
 
 
+# One choice, one classification and one place per line: "- D2 <choice> — touches: nothing — shown: box 3 item 2, question Q7".
+FIELD = re.compile(r"[—–-]\s*(touches|shown)\s*:", re.I)
+# A place the user read has a number or an id: free text such as "unsent message" is no reference.
+REFERENCE = re.compile(r"(?:(?P<place>box|question|message)(?:es|s)? (?:no\. )?)?(?P<id>[a-z]{0,2}[1-9][0-9]*)"
+                       r"(?: items? [1-9][0-9]*(?:[-–][1-9][0-9]*)?)?")
+LAST_MESSAGE = ("final report", "final message")
+# One line per investigation: "- Research: <question> — source: <opened, with version or date> — changed: <what>",
+# or "- Research: <question> — skipped: internal". The partner's count of questions and documents is no investigation.
+RESEARCH = re.compile(r"- Research:(.*)", re.I)
+RESEARCH_COUNT = re.compile(r"\d+ questions?, \d+ documents? (?:->|→) \S.*", re.I)
+RESEARCH_FIELD = re.compile(r"\s[—–-]+\s*(source|changed|skipped)\s*:", re.I)
+SKIPPED = ("internal", "covered", "unreachable")
+
+
+def references(value, known):
+    """Return the places a `shown` value names, or None when it is not a list of references."""
+    found, place = [], None
+    for part in re.split(r"\s*[,;]\s*(?:and )?|\s+and\s+", value.strip().casefold()):
+        if part in LAST_MESSAGE:
+            found.append(part)
+            continue
+        match = REFERENCE.fullmatch(part)
+        place = match and (match["place"] or place)
+        if not place or (re.fullmatch(r"q[0-9]+", match["id"]) and match["id"].upper() not in known):
+            return None
+        found.append(f"{place} {match['id']}")
+    return found
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -242,6 +275,18 @@ def require(condition, message):
 def entries(section):
     return [line for line in section.split("\n")
             if line.strip() and not re.fullmatch(r"<!-- .* -->", line)]
+
+
+def investigated(value):
+    """Tell whether a `Research` line names its question and a source and effect, or a listed reason. Never judges truth."""
+    question, *fields = RESEARCH_FIELD.split(value)
+    names, values = [name.casefold() for name in fields[::2]], [item.strip() for item in fields[1::2]]
+    if any(re.search(r"\w", re.sub(r"<[^>]*>", "", item)) is None for item in (question, *values)):
+        return False
+    if names == ["skipped"]:
+        # A note may follow the reason, such as "covered (line 2)".
+        return re.sub(r"\s*\(.*\)$|\.$", "", values[0]).casefold() in SKIPPED
+    return names == ["source", "changed"] and re.search(r"\d", values[0]) is not None
 
 
 def parse(data):
@@ -256,7 +301,9 @@ def parse(data):
     require(not re.search(r"^ {0,3}(?:`{3,}|~{3,})", outline, re.M),
             "Answers require intact fenced blocks; other fenced content belongs in attachments")
     front = FRONT.match(outline)
-    require(front is not None, "Invalid format-1 front matter")
+    require(front is not None, "Invalid format-1 front matter. Continue a loose plan in its original format. To migrate it, "
+            "verify a private destination, move the old file into its own directory as plan.md, then convert its "
+            "sections while preserving every stored answer byte")
     intensities = {"associate": ("normal", "long"), "partner": ("long", "hardcore", "extreme")}
     require(front[2] in intensities[front[1]], "Intensity does not belong to the selected advisor")
     headings = list(re.finditer(r"^ {0,3}## ([^\n]+)(?:\n|\Z)", outline, re.M))
@@ -295,6 +342,53 @@ def parse(data):
             require(key not in seen, "Duplicate record id")
             seen.add(key)
     require(total == 100, "Todo weights must total 100")
+    done, brief = "\nstatus: done\n" in front[0], "\nmode: brief\n" in front[0]
+    for line in entries(sections["Advisor-decided"]):
+        # The choice, then name and value of each field in turn.
+        choice, *fields = FIELD.split(line)
+        names, values = [name.casefold() for name in fields[::2]], [value.strip() for value in fields[1::2]]
+        choice = choice.split(" ", 2)[2:]
+        require(choice and re.search(r"\w", re.sub(r"<[^>]*>", "", choice[0])) is not None,
+                "Each Advisor-decided line names its choice in words before — touches: nothing")
+        require(names in (["touches"], ["touches", "shown"]) and values[0].casefold() == "nothing",
+                "Each Advisor-decided line says once — touches: nothing. A choice that touches access, credentials, personal, "
+                "money or loss is the user's: ask it under Open questions, or cite the answer that settled it under Decisions")
+        shown = values[1] if len(values) == 2 else "not yet"
+        places = [] if shown.casefold() == "not yet" else references(shown, seen)
+        require(places is not None and (places or not done),
+                "Each Advisor-decided line names where the user saw it, in a done plan always: — shown: <references>, such as "
+                "box 3 item 2, question Q7 (an id of this plan), message 4 or final report. Until then: — shown: not yet")
+        require(not (done and brief) or any(place not in LAST_MESSAGE for place in places),
+                "In Brief the user saw each Advisor-decided choice before the brief was delivered: name the box")
+    require(not done or not re.search("\nmode: (?:brief|implement)\n", front[0])
+            or any(re.match(r"- Fresh reader: (?!(?:finished work, )?(?:not yet|<))\S", line, re.I) for line in entries(sections["Cases and evidence"])),
+            "A done Brief or Implement plan says in Cases and evidence what the fresh reader found: "
+            "- Fresh reader: <model, each finding and what became of it, or why none ran>")
+    research = [match[1].strip() for match in map(RESEARCH.match, entries(sections["Cases and evidence"])) if match]
+    research = [value for value in research if not RESEARCH_COUNT.fullmatch(value)]
+    require(not done or (research and all(map(investigated, research))),
+            "A done plan says in Cases and evidence, one line per investigation, what was looked up: "
+            "- Research: <question> — source: <what you opened, with version or date> — changed: <what, or nothing>. "
+            f"Or why not: - Research: <question> — skipped: <{', '.join(SKIPPED[:-1])} or {SKIPPED[-1]}>")
+    return front[0], sections
+
+
+def remind(data):
+    """Note on stderr that finished work still lacks its fresh reader. A held item keeps a plan from `done`, so no error says it.
+
+    An open Todo line does not show reliably whether the run can still do it, so one checked line is enough.
+    A line about the plan, read before the work started, does not count, nor one without the number of findings: one was dropped in silence.
+    """
+    try:
+        front, sections = parse(data)
+    except ValueError:
+        return  # `save` also stores loose plans, and `check` names their faults.
+    if ("\nmode: implement\n" in front and any(line.startswith("- [x]") for line in entries(sections["Todo"]))
+            and not any(re.match(r"- Fresh reader: finished work\b(?!.*<[a-z]).*\b(?:(?:\d+|no) findings?|none ran)\b", line)
+                        for line in entries(sections["Cases and evidence"]))):
+        print("Note: before you send the final report, start the fresh reader on the plan, the finished work and that report, "
+              "also with a held item or under a grant (advisor-rounds.md, The fresh reader). Then add to Cases and evidence: "
+              "- Fresh reader: finished work, <model>, <number> findings: <what became of each> (or: none ran, <why>). If it has read them, only complete that line", file=sys.stderr)
 
 
 def plan_path(candidate):
@@ -331,6 +425,7 @@ def record(args):
                + questions[:question.start()] + questions[question.end():] + original[end:])
     parse(updated)
     write(path, updated, hashlib.sha256(original).hexdigest())
+    remind(updated)
 
 
 def main():
@@ -350,7 +445,9 @@ def main():
         if args.command == "save":
             save(args)
         elif args.command == "check":
-            parse(plan_path(args.path).read_bytes())
+            data = plan_path(args.path).read_bytes()
+            parse(data)
+            remind(data)
         else:
             record(args)
     except (OSError, RuntimeError, ValueError) as error:

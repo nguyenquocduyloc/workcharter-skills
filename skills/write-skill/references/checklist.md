@@ -23,10 +23,10 @@ A skill follows the open Agent Skills format. Only the fields below are allowed 
 - [ ] Stop conditions are explicit.
 - [ ] Aim for 1,000 estimated tokens in the body and 2,000 in each reference. The project's skill checker may report notes above those budgets. Put detail in `references/`.
 - [ ] File references follow the [file path rules](#file-paths).
-- [ ] Each routine local read has one `Normal-path read:` line in `SKILL.md` followed by its backticked path from the skill root. Include routine reads reached through references.
+- [ ] Each routine local read has one `Normal-path read:` line in `SKILL.md` followed by its backticked path from the skill root. Include routine reads reached through references. A file that only a later step opens gets no such line: that step names it.
 - [ ] No `TODO` placeholders.
 - [ ] No secret, personal path or machine-specific assumption.
-- [ ] No tool's invocation syntax. A portable skill names no repository commands or repository paths; it refers to the host project's tools in general terms, with a manual fallback. A tracker-bound skill names the commands it needs.
+- [ ] No tool's invocation syntax. A portable skill names no repository commands or repository paths; it refers to the host project's tools in general terms, with a manual fallback. A command that belongs to an annotated optional integration, or to a script the skill ships, may be named. A tracker-bound skill names the commands it needs.
 - [ ] Routing (who owns an item, which status it moves to) is in the role charter, not here; a fact lives in one place.
 
 ## File paths

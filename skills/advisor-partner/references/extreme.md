@@ -6,7 +6,7 @@ Load only at `extreme`, when the user picks it. Keep all [hardcore gates](hardco
 
 When delivery is in scope, co-decide the stages, dependencies, milestones, review gates and who or which model runs each stage. Explain the candidate ways to organize the work before asking for choices. Record the blueprint in the plan and put the agreed defaults in the single Confirm Implementation block. Advise and Explain keep the discussion on the objective and methods without preparing execution.
 
-Choose models from the user's mapping or live catalog within [the model floors](models.md). For reviewers, follow its recorded user-choice rule. Ask about unresolved model availability and mark unverified choices `UNCONFIRMED`. Co-design and confirmation confer no new spending, access or account authority. A permission question uses the [permission format](components/advisor-asking.md). The user can delegate a blueprint detail to the advisor and retain every method choice at Method Confirm.
+Choose models as in [model offers](model-offers.md), within [the model floors](models.md). For reviewers, follow its recorded user-choice rule. Ask about unresolved model availability and mark unverified choices `UNCONFIRMED`. Co-design and confirmation confer no new spending, access or account authority. A permission question uses the [permission format](components/advisor-asking.md). The user can hand a blueprint detail, the builder or reviewer included, to the advisor in their own words, which settles who decides that detail. Every method choice stays the user's at Method Confirm.
 
 ## Mandatory adversarial stress test
 

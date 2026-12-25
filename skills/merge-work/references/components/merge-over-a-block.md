@@ -1,0 +1,8 @@
+# When the person merges over a block
+
+Read this when the person who decides for the project wants a version merged although its verdict is `blocking` or a check is red. The four cases that [the quality levels](quality-levels.md) never allow stay out. A secret is replaced first; then work goes on in a new branch without that commit, and nobody rewrites a shared one.
+
+1. **Show** all open faults together, once: who is harmed, how, and how likely. The person decides on one named fault at a time, on a named head. "Accept everything", said in advance, decides nothing about a fault found later. On a later head the reviewer judges whether the facts are unchanged; if not, ask again.
+2. **Prepare** the pull request description with the open fault, a dated one-line English paraphrase of the decision with its head and "merged by the human", and an issue for the fault. Keep details of a security fault out of public text. For an ordinary defect do this unasked. For a red check, missing evidence, security or data loss, ask first or wait until the person says so. Without a forge or an issue tracker, put the same into the hand-back.
+3. **Name** what will stand in the way (a required status, a ruleset) and how to put a changed setting back. Change no setting yourself. Then stop, and do not try again.
+4. **Afterwards** check the units that depend on it again on the default branch before they go on. If the default branch breaks, stop the dependent work, prepare the revert and tell the person, who merges it. A tracked item ends as `agents/protocols/lifecycle.md` (optional integration: lifecycle-protocol) says; without a tracker, a fault found later goes back to the person.

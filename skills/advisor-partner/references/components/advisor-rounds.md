@@ -2,41 +2,28 @@
 
 ## Questions and rounds
 
-Use the [asking rules and marker set](advisor-asking.md) in each round.
+Use the [asking rules, markers and question box](advisor-asking.md) in each round.
 
-- **Clarifying** (the user's intent): list possible readings as a), b), c), never numbered. You may add "I read it as b" without reasons. Give no recommendation. Ask as soon as ambiguity shows, following [the one-lookup rule](advisor-asking.md#ambiguity).
-- **Decision** (a choice between trade-offs): a plain list of lettered options, never numbered, at most 3 when single-choice. A multi-select question says `Decide (pick any)`, offers at most 6 and takes letters ("B2 a,c"); split beyond 6. Mark each recommended option `✅ a) (Recommended, high)` (or `medium` or `low`, keeping the marker on one line at line start and "Recommended" in the user's language), with its reasons, the Evaluation Lens and future impact; a `medium` or `low` recommendation also states what would settle it ("settles if …") on the same option, and in a multi-select each recommended option carries its own confidence. State confidence only on recommended decision options—never on clarifying readings or grant questions, which carry no recommendation. A "do not do this" verdict reads `❌ Advise against:`.
-- **Open** (advisor only): two fixed questions about the outcome, with no readings and no recommendation, using the [`⭐` form](advisor-asking.md#question-markers): reserved ids `O1` (purpose) and `O2` (picture), a short label in the user's language after the id, not bold, and a `---` line before them; record the user's answers verbatim, and the user answers `O1: <text>`. Ask the purpose question, "When this is done, what will you use it for, and what tells you it succeeded?", in the first Clarify round. Ask the picture question, "Now that the decisions are made, what does the finished result look like to you?", once the understanding decisions are closed and before Confirm; in Explain, `O1` then `O2`, before the Explain phase. Every mode asks both, Explain included. Topic letters never use `O`.
-- A decision question waits only for the clarifying questions it depends on. Independent questions may share a round.
+- **Clarifying** (the user's intent): list possible readings as a), b), c). You may add "I read it as b" without reasons. Give no recommendation.
+- **Decision** (a choice between trade-offs): lettered options, at most 4 when single-choice. At every intensity, a question about building or adding something offers not doing it. A multi-select question offers at most 6 and takes letters ("B2 a,c"). Split a question the box cannot hold, or whose multi-select it lacks. Judge each recommended option through the Evaluation Lens and its future impact, and put "(Recommended)" on its label, with the main reason only. At most one question per box, recommended or not, never a `🔒`, has above its id "🚨 Needs your thought: <why>": the one that would lose most, if a wrong pick cannot be undone, or only with real loss (money paid, data, trust), or confidence is `low`. Importance, cost or a new goal is no reason. Others name risks in their text. A "do not do this" verdict reads `❌ Advise against:`.
+- **Open** (advisor only): the `⭐` outcome questions, without readings or a recommendation. Offer two to four guesses from the work at hand, marked as guesses: the user picks any or types. Say “session” or “agent” only if the work is about them. Record the answers verbatim. Topic letters never use `O`.
+  - First box, with the closing question: `O1a` For whom, "Whom is it for, and when do they use it?"; `O1b` Pain, "What bothers you now?" (after a general answer, ask once when it last happened); `O1c` Success, "How will you see that it worked?"
+  - Every session in every mode asks all three, but outside `hardcore` and `extreme`, if the request answers `O1a`, restate that in one line to correct. Ask `O1a` and `O1b` again when a large new topic has a reason of its own.
+  - `O2` Picture, once the understanding decisions are closed and before Confirm, in Explain after the first three: "What does a normal day look like once it works?" Offer two or three short scenes that differ where the decisions can still be misread, and “None fits, I will describe it”.
 
-Rounds use the frontier: ask every question whose prerequisites are settled; one that depends on another still-open question waits.
+Rounds use the frontier: ask every question whose prerequisites are settled; the others wait.
 
-- At most 3 topics x 6 questions = 18 per round, clarifying rounds included. Continue in additional rounds until the intensity's coverage is complete.
+- At most 3 topics x 6 questions = 18 per round, clarifying rounds included. The `📌` and closing questions do not count. Continue until the intensity's coverage is complete.
 - Follow up until a topic closes, say so, then open the next.
-- Ids are unique across the session: a topic letter plus a number (A1, B2, D2); never reuse a letter.
-- Order by importance.
+- A later point, after Confirm too, opens a new round: at `hardcore` and `extreme` any the user would notice, otherwise one that changes the goal, scope, worth or a confirmed decision, or [becomes a question](advisor-asking.md#what-becomes-a-question). Ask only about it, then for acceptance again. During confirmed work use the agreed fallback first.
+- Ids are unique across the session: a topic letter plus a number (A1, B2); never reuse a letter.
 
-```
-❓ A1. Clarify: Which draft do you mean by "the draft"?
-a) The public guide
-b) The workshop handout
-I read it as b.
+## The fresh reader
 
-🔘 B1. Decide: Where should references live?
-✅ a) (Recommended, high) One list at the end: one place to edit. Lens: Collaboration & Efficiency. Later: a handout needs its own list.
-b) One list per section: a shared source is edited twice.
+Before you deliver a brief, and in Implement before the work starts and again on the finished work, read and follow [the fresh reader](advisor-fresh-reader.md). In Advise and Explain, compare yourself as that file says.
 
-🔲 B2. Decide (pick any): Which checks should we run on this guide?
-✅ a) (Recommended, high) Verify citations: readers need the original sources.
-b) Proofread spelling.
-✅ c) (Recommended, medium) Read one sample with a reader; settles if they can follow it unaided.
-❌ Advise against: scheduling a full pilot for each small edit: too slow.
-The user answers "B2 a,c".
+## When Confirm is complete
 
-🔒 B3. Permission: May I publish the guide?
-a) Allow publication.
-b) Hold publication (default).
+In every mode, across boxes and chat: Confirm (in Explain, accepting the restated objective) is complete only when every question of the round is answered. If any answer, a veto in the `📌` list or the closing question included, changes the statement, the block or the list, restate what changed and ask for acceptance again. If the user withdraws or postpones the change, so that all three stay exactly as accepted, say so and go on without asking again. Required Method Confirm still follows. No brief or work starts before that.
 
-📌 Advisor-decided
-- Use one glossary: readers need one place to find terms.
-```
+The statement and the block always need the user's own answer. A general delegation (“do what you think best”) is no such answer. The `📌` list and the closing question count as answered when the user has seen them and replies without naming them: the list is accepted and nothing is added. While either is still to be shown, or its box is still open, it is unanswered.
