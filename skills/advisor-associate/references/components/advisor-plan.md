@@ -1,18 +1,16 @@
-# Advisor plan storage
+---
+when: The talk gets long, or somebody will build from it
+checked: 2026-12-25
+---
+# The plan
 
-Every mode creates a plan at the user's first answer and updates it before the next round. Reread it after compaction or on resuming. A plan starts `draft`, becomes `confirmed` after the required confirmations, and becomes `done` when the advice, critique, brief or work is delivered. A draft confers no grant. The advisor plan is separate from any tracked delivery plan. For non-forge delivery treat a saved revision or versioned deliverable as the review head. Apply the confirmed quality evidence and fallback to that revision.
+A private file that keeps the user's answers when the session is shortened, restarted or handed over. A short piece of advice needs none.
 
-Keep only decision-bearing user words verbatim. Omit secrets and private personal data as `[omitted: <kind>]`. Keep approvals and named-risk acceptances verbatim only in the private plan or original conversation. On resume, reconcile the plan with available records and restate progress before the next question. On request, refresh the plan's `Resume` section and hand off a path and a short kickoff naming the skills, next step and any pending questions. Share a sanitized summary with recipients who cannot read the plan. Never carry words verbatim into tracked artifacts.
+- **Where:** the place the user names, else `work/plans/<date-topic>/plan.md` when Git ignores it, else `~/.agents/plans/` (optional integration: private-plans). Never in a place that Git would commit. Tell the user the path once.
+- **What:** the goal and how they will see it, each answer in their own words with its question, the decisions with the reason, your own choices, open questions, and the next step. Template: `assets/plan.md` in this skill's folder. Leave out what does not apply.
+- **Never:** passwords, keys or private data, also not inside the user's own words. Write `[left out: <kind>]`.
+- **When:** after each round. Read it again when the session was shortened or resumed, and check its state against the project before you go on.
 
-## Files and edits
+`python3 -B advisor-plan-tool.py save | record | check` from the skill's `scripts` folder (`--help` shows how) writes it safely and lists what is missing. The list is a reminder, not a gate. It refuses only a place that Git would commit and an update that would lose or change an answer written with `record`; answers typed in by hand are yours to keep. `save` prints the path it used. Is that not the one you gave? Then the plan there has changed since you read it: read it, and keep one of the two.
 
-Create a dedicated directory holding `plan.md` and any attachments. Try the user's explicit directory, then `work/plans/` (optional integration: work-tracker) if the tracker root and each directory down to the plan are ignored and untracked, then a private workspace folder under ~/.agents/plans/ outside Git. The default filename is <date-slug>/plan.md. Use a new directory per plan. Put any scratch files inside that private plan directory, or work without scratch files. Tracker plans keep the same directory checks on create, record and update. Recheck privacy in every enclosing checkout before each write, including any attachments and scratch. If no location is private and writable, keep the plan in-session. The tool reports the reason for rejecting an explicit path on stderr, then tries the remaining locations. Stdout gives the resulting path or “in-session only”.
-
-Use the template linked from the skill entry. Set its skill, mode and intensity to the current session. Run advisor-plan-tool.py from the skill’s scripts folder. All user text goes through stdin. Use only redacted decision-bearing bytes, and keep them in-session if your tools cannot separate stdin from arguments.
-
-- Create with `python3 -B advisor-plan-tool.py save DATE-SLUG [PLAN-DIRECTORY]`. Send the initial plan Markdown through stdin. Use a dedicated empty directory for an explicit location.
-- To record an answer, run `python3 -B advisor-plan-tool.py record PLAN Q-ID` and send the answer bytes through stdin. The helper moves that open question into the plan's `Answers` section. Give each recorded excerpt a Q-number, including outcome answers and named-risk acceptances. Include any topic question id in its question text. The helper chooses a tilde fence longer than any tilde run in the answer. The LF immediately before the closing fence is framing. Preserve blocks byte for byte, including CR, CRLF and leading or trailing whitespace. Use attachments for other multi-line fenced content. Refresh the plan's `Resume` section after recording.
-- For other edits, reread the verified private file and preserve every answer block byte for byte. Send the updated Markdown through stdin to `python3 -B advisor-plan-tool.py save DATE-SLUG PLAN DIGEST`, with the exact printed path and SHA-256 of the bytes you read. Do not continue at a different path after a rejected update without confirming which plan to use.
-- After each edit run `python3 -B advisor-plan-tool.py check PLAN`. Fix structural errors before continuing. For an existing loose plan, use its exact path and digest to continue in its original format. The format-1 checker and recorder apply after migration. To migrate, verify a private destination, move the old file into its own directory as plan.md, then convert its sections while preserving every stored answer byte.
-
-If an interrupted update leaves an empty .advisor-plan-write directory, verify the writer has stopped before removing the guard and retrying.
+Somebody who takes over gets the path and the next step, or a short version without private content if they cannot open the file. The user's exact words never go into a commit or a pull request: write one dated line in your own words.

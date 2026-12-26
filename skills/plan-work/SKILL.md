@@ -1,33 +1,39 @@
 ---
 name: plan-work
-description: Turns a brief into an ordered plan and task list with risks, sequence and verification. Use when the work needs more than a few steps, or the brief needs decomposition before anyone builds.
-metadata:
-  requires: work-tracker
-compatibility: Requires a project generated from workcharter, including its work/ tracker, tools/ and agents/ files. See https://github.com/nguyenquocduyloc/workcharter.
+description: Writes down a piece of work so that another session can go on with it, and orders the steps when that is unclear. Use when work outlives this session, passes through several agents, waits in an inbox, or the user wants it tracked or planned.
 ---
 # Plan work
 
-**Role:** orchestrator. A small task with a clear brief needs no plan: the brief and `new-work-item` are enough. The plan is the planning artifact; do not start building.
+**Goal:** somebody who saw nothing of this session can go on with the work and tell when it is done. The limits in the project's `AGENTS.md` (optional integration: project-rules) hold here too. The rest of this page is a suggestion.
 
-1. Read `brief.md` and its acceptance criteria. If the goal is ambiguous, a criterion is missing or the scope is unbounded, stop and ask (`agents/protocols/escalation.md`) instead of planning around the gap.
-2. Restate the goal and the acceptance criteria in your own words. List the constraints, the decisions already made and what is out of scope.
-3. Check what the repo already says: `docs/INDEX.md`, `docs/decisions/` and `work/ACTIVE.md`. Do not plan a duplicate. If a design decision must come first, hand it to the advisor or record it first.
-4. Create the plan and the task list: `python3 tools/item_file.py <id> plan` and `python3 tools/item_file.py <id> tasks`.
-5. In `plan.md`, name the approach and the files, components or interfaces involved. List the risks and unknowns, each with a likelihood and a mitigation, and what would make the plan wrong.
-6. Sequence the work: what must happen first, what can run in parallel, what must wait for a merge.
-7. In `tasks.md`, write ordered tasks. Each is small enough for one session and ends with a check the builder can run.
-8. State how the plan will be tested: the commands, the observable behavior and the evidence the reviewer will need.
-9. Name the first task in `next_action`; the plan and the task list sit in the item folder beside the brief.
+A change that you finish now needs no item and no plan, unless the user wants it tracked. A decision that only the user can make is a question, not an item: ask it.
 
-## Verify
+## Where it goes
+Use the first that fits, and tell the user where it is:
+1. The place the user names, or the one where the project already keeps its open work.
+2. The project's own tool: `python3 tools/new_item.py <slug> --title "<title>"` (optional integration: work-tracker). States and commands: `agents/protocols/lifecycle.md` (optional integration: work-tracker).
+3. One new Markdown file in the working folder, named after the work, such as **plan-export-to-csv.md**. Never write over a file that is there.
+4. No file wanted or possible: the same text in the chat.
 
-- The plan names the goal and every acceptance criterion.
-- Each risk has a mitigation, and each unknown has a way to resolve it.
-- Every task is small enough for one session and has a check.
-- The sequence names dependencies and what can run in parallel; out of scope is explicit.
+## Write the item
+1. Look whether the work is already there: in that place, and in the project's pages and decisions, such as `work/ACTIVE.md` (optional integration: work-tracker) and `docs/INDEX.md` (optional integration: project-docs).
+2. Fill it from the user's request:
+   - **Goal:** the result, not the activity.
+   - **Done when:** things somebody else can see or run. For speed, looks or data, name the command or the page that shows it.
+   - **Not part of it:** what you leave out on purpose, and what the user forbade.
+   - **Worst case:** what a mistake could cost. This decides who checks the change later.
+3. At the top: the state (`todo`, `doing` or `done`), the next step, and who has it. No passwords or private data.
 
-## Stop and ask
+## Add a plan only when it helps
+The order is unclear, parts wait for each other, or something could go badly wrong? Then add a section "Plan" to the item:
+- the way you chose, and the files or parts it touches;
+- the steps in order, each with a check that shows it worked, and which of them can run at the same time;
+- what could make the plan wrong, and how you will notice it early. Try the most uncertain step first.
 
-- The brief is missing, ambiguous or contradictory, or the scope cannot be bounded without inventing a requirement.
-- The plan needs a decision only the human can make (spend, production access, reversing an accepted ADR).
-- A task needs a security review that the brief has not decided.
+No plan needed, or the plan is written: start building, if the user asked for more than the plan.
+
+## Other cases
+- **The request can mean two different things:** ask about that part when a wrong guess is hard to undo or the user chose to be asked more. Else write down which one you took. Plan the rest.
+- **Three or more parts need coordinating:** go on with the skill `orchestrate-work` (optional integration: orchestrate-work), or give each part its own steps and "Done when".
+- **The plan turns out wrong:** change it in the item and say why in one line. It binds nobody.
+- **A step deletes, publishes, costs money or needs access:** write the question down now, not when the work stops there.

@@ -13,7 +13,7 @@ Build the project's domain language actively while you design, research or read.
 4. Cross-check the user's description against available examples, records or the way the work is done, including code where relevant. Surface every contradiction and ask which is right.
 5. Record each settled term at once; do not batch them.
    - Use the project's glossary, such as `docs/dev/reference/glossary.md` (optional integration: workcharter-glossary). Without one, create or use a root-level **GLOSSARY.md** when the first term settles.
-   - If the project assigns a glossary owner (optional integration: glossary-owner), route settled terms to that owner. In workcharter, when an advisor plan is in use, its `## Terms` section and the brief carry them to the orchestrator. Research agents propose mappings in their output. Without an assigned owner, edit the glossary directly.
+   - Another agent started you, or somebody else is editing the glossary? Put the settled terms into your report instead.
    - Glossary rows hold meanings only: no implementation detail, specs or scratch notes.
 6. Offer a decision record sparingly, only when all three hold: the choice is hard to reverse, surprising without context, and the result of a real trade-off. Use `record-decision` if available (optional integration: record-decision). Otherwise offer the context, options, choice, reason and consequences in your handoff, and say the decision-record skill was unavailable.
 

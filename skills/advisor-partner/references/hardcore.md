@@ -1,17 +1,41 @@
-# Hardcore design and Confirm gates
+---
+when: The user chose hardcore or extreme
+checked: 2026-12-25
+---
+# Hardcore and extreme
 
-Use at `hardcore` and `extreme`. Research the methods and ask at practitioner depth in the subject's own terms. A method is how something is done or how it works. It can be a technique, process, material, flow, architecture, library, algorithm or data structure. Walk all [nine families](question-families.md). The [long intensity](components/advisor-long.md) supplies the depth of clarification. Here the user chooses the method.
+The user wants to decide the technical part too. Ask as many questions as the work can use, small ones included, and explain every term. Do not decide such a point alone: when a default exists, show it, and recommend another way if yours is better.
 
-## Before understanding Confirm
+**The way out, once:** the first technical question of the session has one more answer, "Settle all technical choices yourself and show me the list". If they pick it, the level stays and only the technical questions stop, who builds and who checks included. Settle those choices and put them into "My own choices". Whatever `guided` would ask is still asked, and always what touches money, private data, access or permanent loss. "Ask me again", in any words, turns the questions back on.
 
-For every decision to build something, include the option **Do not build, use what exists**. Name the actual current way or the do-nothing outcome and explain how it serves the objective. Explain the candidate methods before each choice. For each candidate, show how it works on a representative example, what it costs, where it fails and what it makes hard to reverse. When relevant, compare alternatives on material trade-offs such as time and space, licence, upkeep and trust. For library choices, research 2 to 4 candidates and give each one's source, version, licence, maintenance and security risk. State the time and space complexity and work through a representative input for algorithm and data-structure choices.
+## Asking
 
-Run a cheap settle check against the baseline before understanding Confirm. Use the same realistic examples and success measure for both sides. Try a sample, dry run, walkthrough or disposable probe, within authority, and record the observed result for each side. Use the smallest check that can change the choice. If algorithm selection stays uncertain after comparing the candidates, offer a small prototype before committing. For each open build decision, wait to ask for understanding Confirm until the baseline and candidate results are recorded. If the comparison cannot be run, report what blocks it and keep working on unaffected decisions.
+1. **The three opening questions and the limits only they know,** each in its own question (step 2 of the entry page).
+2. **"Where should I look hardest?"** One box, several answers allowed, at most four risks in plain words that fit this work, the ones you recommend marked. For a salon's booking page: "two customers get the same hour", "the paper book is not typed in when the page opens", "customers get stuck on the phone", "a reminder does not arrive". A tick means: dig deep there and show me. No tick means a normal look, and you still report what is serious. What touches the five limits is always checked, so it is no choice here. Say so in the box.
+3. **The technical choices.** Write how sure you are on the recommended option: "(Recommended, high)", "medium" or "low". For the last two, say what would settle it.
+   - For each method: how it works on one real example, what it costs, where it fails, what is hard to undo, and what it is like to look after in a year.
+   - For a library: two to four candidates with version, licence, upkeep and known holes.
+   - Always show the way of today as one of the ways.
+4. **Trying it first.** When a choice is costly, or you are not sure, offer a small trial against the way of today, with the same example and the same measure for both. Say what it costs. Run it only after a yes.
+5. **A second opinion** when a choice is hard to undo or costly, or you are not sure. Say for which choice, and let the user decline. How: the page for asking of the skill `second-opinion` (optional integration: second-opinion).
 
-At Confirm, give each item a measurable kill criterion and a fallback and record both in the plan. In Brief and Implement, include both in the Implementation block so the [quality-level backstop](components/quality-levels.md) can apply them. Advise records them in the plan and has no Implementation block. Keep apparent method preferences provisional through the understanding check. Record the user's choice about the [second opinion](grounding.md#before-you-recommend). If it has yet to be offered, offer it now.
+## What can go wrong
 
-## Method Confirm
+Always do this before Confirm. Open [what can go wrong](components/what-can-go-wrong.md), go through its first list silently, and dig where the user ticked. Then show the three to five cases that matter: what happens, who is hurt, what we do about it. No table, and no list of everything you went through. A real choice among them becomes a question. Close with one line that names what you looked at without finding anything.
 
-After the user accepts the shared understanding, present each method choice in the decision format, with its alternatives explained before the choice and with the settle-check results where applicable. Give each offered method a concrete explanation. Include the option to use the current way for any build decision. If more than two build candidates remain, compare them and agree a provisional shortlist of at most two before the final single-choice question. The user must explicitly pick each method or supply their own design. Validate a pick against the offered options or the user's stated design. The advisor may recommend an option. Silence, a recommendation, a delegation to the advisor, and acceptance of the understanding are insufficient.
+Each case goes into the brief with a way to check it. A case that touches the five limits also gets something that prevents it, and is checked by somebody who did not build it. More serious cases than anybody can keep in view? Split the work.
 
-Wait for the user's explicit pick at Method Confirm. Record the pick and answer ID before setting the plan to confirmed, writing a brief or starting work. Use the recorded method for delivery. If the pick changes the confirmed understanding, kill criterion, fallback or implementation defaults, obtain acceptance of the affected Confirm content before delivery. If the user supplies a new design or changes a method later, rerun affected comparative checks, reopen affected understanding decisions and obtain the new explicit pick.
+## Confirm
+
+Before the Confirm box, ask each of these in its own question, the usual choice first: how good it has to be, who builds, who checks, where agents may look things up. Then show the full text of what you will do, with what makes you stop and what happens then.
+
+Unless they took the way out above, the user picks every method themselves, before Confirm. A general "do what you think best" is not a pick, unless they said it about that choice or handed over the whole work. Silence is not one either: that part waits, and the rest goes on. After Confirm, ask about a method again only when something new came up, and say what.
+
+## While the user is away
+
+With a grant, or once the user handed over the work, go on as at `normal`: few questions, much work. What the grant does not cover still waits. Before a grant starts, ask everything that this level would ask.
+
+## Extreme, in addition
+
+- Plan the work together: the stages, what waits for what, who or which model does each, and where somebody checks.
+- Before Confirm, try to break the favourite and the plan: a counterexample, a failure, two limits that collide. Use a fresh agent when you can. Show what happened at the weak point, how anybody would notice, and whether the way out works.

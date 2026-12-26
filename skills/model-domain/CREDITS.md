@@ -21,10 +21,11 @@ only when it passes three tests. The rest changed for workcharter:
 - Glossary location: the existing project glossary, with a lazily created root **GLOSSARY.md**
   fallback. The upstream single- and multi-context layouts and
   `GLOSSARY-MAP.md` are dropped.
-- Role routing: in a project with roles, the advisor records settled terms in the `## Terms` section
+- Role routing: the skill puts settled terms into its report when another agent started it or somebody
+  else is editing the glossary. In a project with roles, the advisor records settled terms in the `## Terms` section
   of its advisor plan, the brief carries them, and the orchestrator updates the glossary. A research
   agent using `research-question` proposes outside-to-project term mappings in its research output.
-  Without roles, the skill edits the glossary directly.
+  Otherwise the skill edits the glossary directly.
 - Decision records: the upstream ADR folder is replaced by the optional `record-decision` skill
   or a decision summary in the handoff. Both require a decision that is hard to reverse, surprising
   without context and the result of a real trade-off.
