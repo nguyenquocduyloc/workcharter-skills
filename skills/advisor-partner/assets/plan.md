@@ -1,63 +1,31 @@
 ---
-format: 1
-title: <objective>
+title: <goal in one line>
 status: draft
-mode: advise
-skill: advisor-associate
-intensity: normal
+skill: <advisor-partner or advisor-associate>
+mode: <advise, explain, brief or implement>
+intensity: <associate has normal or thorough, partner has normal, guided, hardcore or extreme>
 ---
 
-## Resume
-- Phase and round: <phase, round>
-- Topic letters used: <letters>
-- Next question or step: <next action>
-- Blocker: <open question id or none>
-- If/then: <next branch>
+## Next step
+<what happens next, and what it waits for>
 
-## Objective and outcome
-Purpose and finished-result picture. Record both outcome answers in the plan's `Answers` section. Include scope, non-goals, success criteria and UNCONFIRMED points.
-
-## Terms
-Settled terms to carry to the orchestrator, who owns the glossary. One row per term; meanings only, no implementation detail.
-
-| Term | Meaning | Source answer id |
-|---|---|---|
+## Goal
+For whom, what bothers them now, how they will see that it worked. What is in, what is out.
 
 ## Decisions
-<!-- One line each: - D1 <question and choice> — Rejected (why), Reasons, Lens, Confidence, Consequence. -->
+- D1 <choice>: <main reason> (answer Q1)
 
-## Advisor-decided
-<!-- One line each: - D2 <choice and reason, including any delegation>. Use the same decision id sequence. List these for veto at Confirm. -->
+## My own choices
+- D2 <choice and its effect> (shown to the user: <where, or not yet>)
 
 ## Answers
-<!-- Use the stdin recorder. Cite answer ids for risks and acceptance. -->
+<written by the tool: the question with its options, then the user's words>
 
 ## Open questions
-<!-- One line each: - Q1 <question>. -->
+- <question>, for now: <what holds>
 
-## Todo
-<!-- Weights sum to 100 in every status. Use provisional weights in draft, then set them at Confirm. A line counts toward completion only with evidence (optional integration: `progress-report`). -->
-- [ ] 100% T1 <deliver or verify the outcome> — evidence: pending
+## Work
+- [ ] <part>: <evidence when done>
 
-## In flight
-<!-- One line per PR: - PR1 <pointer and status>. -->
-
-## Cases and evidence
-Material cases or declined offer, sources with dates and versions, accepted risks and dates. Cite answer ids for the user's words. At hardcore and extreme record candidate methods, baseline and comparative checks, results and Method Confirm picks. At extreme add the blueprint and adversarial stress-test result.
-
-## Implementation
-Brief or Implement only.
-- Deliverable and checks: <scope and review>
-- Agent or model per role: <slot and confirmed assignment>
-- Review-round backstop: <from the quality-level decision table>
-- By delivery item: <kill criterion, fallback and evidence that triggers it>
-- Quality: <prototype, usable, solid (or "default, not chosen"), polished>; deadline: <YYYY-MM-DD or "no deadline">
-- Parallelism level: <confirmed level and whether per-lens reviews run in parallel>
-- Lenses: <confirmed lens slugs>
-- Added lenses: <lens slugs explicitly added at Confirm, or none>
-
-## Accepted defects
-Use the quality-level decision table linked from delivery guidance.
-
-| What | Severity | Why accepted | Workaround | Paydown |
-|---|---|---|---|---|
+## Facts and sources
+- <fact>: <source, version or date>

@@ -1,6 +1,6 @@
 # Progress report rules
 
-Use any written plan with weighted Todo lines and evidence you can inspect.
+Use any written list of tasks with evidence you can inspect, with or without weights. "Todo line" means one line of that list, whatever its section is called.
 
 ## Read-only boundary
 
@@ -11,9 +11,10 @@ Use any written plan with weighted Todo lines and evidence you can inspect.
 
 ## Plan and Todo validation
 
-- **Plan with no Todo section:** any advisor plan can be checked, including an Explain plan. If the plan has no `## Todo` section (or no Todo lines inside it), report that there is nothing to measure and stop without computing a table or percentage.
-- **Confirmed weights:** each Todo line carries a numeric percentage weight agreed when the plan is approved (for example `- [ ] 40% <task> — evidence: <merged pull request with green CI, or delivered file>`), and the weights across all Todo lines sum to 100.
-- **Invalid or missing weights:** if any Todo line has no weight (or a non-numeric/negative weight), or if the weights do not sum to 100:
+- **Plan with no Todo section:** any advisor plan can be checked, including an Explain plan. If the plan has no list of tasks, report that there is nothing to measure and stop without computing a table or percentage.
+- **No weights at all:** count the tasks ("3 of 7 done") and give no percentage. That is no fault of the plan.
+- **Confirmed weights:** a weighted Todo line carries a numeric percentage weight agreed when the plan is approved (for example `- [ ] 40% <task> — evidence: <merged pull request with green CI, or delivered file>`), and the weights across all Todo lines sum to 100.
+- **Invalid or partly missing weights:** if some Todo lines have a weight and any has none (or a non-numeric/negative weight), or if the weights do not sum to 100:
   - report the problem at the top of the report;
   - compute nothing as a percent (omit or mark the overall percentage as not computed);
   - recommend confirming corrected weights with the plan owner.
