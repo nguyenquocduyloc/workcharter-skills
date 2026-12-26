@@ -6,23 +6,27 @@ The agent workflow of [workcharter](https://github.com/nguyenquocduyloc/workchar
 
 ## What is included
 
-| Skill | Purpose | Requires a workcharter project | Owner-invoked only |
-| --- | --- | --- | --- |
-| `advisor-partner` | Clarify a goal, advise, explain, write a brief or oversee implementation. | — | Yes |
-| `merge-work` | Audit and merge a finished PR under the project's merge policy. | Yes | — |
-| `new-work-item` | Create and scope a tracked work item with acceptance criteria. | Yes | — |
-| `orchestrate-work` | Deliver a confirmed brief through builders, independent review and merge. | — | Yes |
-| `plan-work` | Turn a brief into an ordered plan, tasks, risks and verification. | Yes | — |
-| `record-decision` | Record a significant decision, alternatives and consequences. | — | — |
-| `research-question` | Answer a question with sources, confidence and remaining gaps. | Yes | — |
-| `review-security` | Review security and privacy risks and record findings by severity. | Yes | — |
-| `review-work` | Independently verify completed work against its brief. | Yes | — |
-| `write-doc` | Write or update documentation using the appropriate Diátaxis type. | — | — |
-| `write-skill` | Create or revise a reusable agent procedure. | — | — |
+| Skill | Purpose | Only you start it |
+| --- | --- | --- |
+| `advisor-associate` | Everyday work in any field: finds out what you want, recommends, then writes a brief or does the work. | Yes |
+| `advisor-partner` | Large, uncertain or costly decisions: compares the ways, recommends one, then writes a brief or has the work done. | Yes |
+| `grant-authority` | Finish agreed work while you are away, after asking what it needs from you. | Yes |
+| `progress-report` | Check the evidence for each task of a plan and report how much is done. Changes nothing. | Yes |
+| `second-opinion` | Get another model's view on a choice, or give one. | — |
+| `orchestrate-work` | Run work that needs several agents, with an independent check. | — |
+| `plan-work` | Write work down so that another session can go on with it. | — |
+| `merge-work` | Take a finished change through its check and into the default branch, or undo a merge. | — |
+| `review-work` | Check somebody else's change in a fresh session. | — |
+| `review-security` | Look for security and privacy faults in a change. | — |
+| `research-question` | Answer a question with sources, confidence and gaps. | — |
+| `record-decision` | Record a decision with its options, outcome and consequences. | — |
+| `model-domain` | Sharpen the terms that a project uses. | — |
+| `write-doc` | Write or update a documentation page. | — |
+| `write-skill` | Create or revise a skill. | — |
 
-The six marked skills need a project generated from workcharter, including its `work/` tracker, `tools/` and `agents/` files. Installing this bundle does not create those files. The other skills also refer to project conventions; this release preserves their upstream text and does not promise that every workflow works in an arbitrary repository. Install the whole bundle when using skills that refer to each other, especially `advisor-partner` and `orchestrate-work`.
+The skills do not need a workcharter project. In one, they also follow its limits and use its tools and work list; without it, they skip those parts. Some skills refer to each other, so install the whole bundle when you use `advisor-partner` or `orchestrate-work`. [Which one to take](https://github.com/nguyenquocduyloc/workcharter#readme) is explained in the source repository.
 
-The two owner-invoked skills receive `disable-model-invocation: true` for Claude Code and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Start them explicitly; other hosts may interpret invocation controls differently. In the Claude plugin, for example, use `/workcharter:advisor-partner`.
+The skills that only you start receive `disable-model-invocation: true` for Claude Code and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Other hosts may interpret these controls differently. In the Claude plugin, for example, use `/workcharter:advisor-partner`.
 
 `tailor-template` is excluded because it only points to a guide in a generated workcharter project. New upstream skills are included automatically in a reviewed sync PR unless added to the generator's exclude list.
 
@@ -133,7 +137,7 @@ npx -y @anthropic-ai/claude-code@2.1.337 plugin validate .
 DO_NOT_TRACK=1 DISABLE_TELEMETRY=1 npx -y skills@1.10.1 add . --list
 ```
 
-Check mode writes nothing and exits nonzero with a file-by-file summary on drift. Generation copies every upstream file, preserves executable bits and replaces the generated tree to remove obsolete files. The only additions are the two invocation guards and a `compatibility` line for skills declaring `metadata.requires: work-tracker`. Existing YAML is not reserialized. If upstream starts providing a field or policy file that conflicts with an addition, sync fails for review.
+Check mode writes nothing and exits nonzero with a file-by-file summary on drift. Generation copies every upstream file, preserves executable bits and replaces the generated tree to remove obsolete files. The only additions are the invocation guards and a `compatibility` line for skills declaring `metadata.requires: work-tracker`. Existing YAML is not reserialized. If upstream starts providing a field or policy file that conflicts with an addition, sync fails for review.
 
 The generator recognizes workcharter's current plain top-level keys and indented metadata string map. Unsupported metadata syntax fails for review; the separate validator parses full YAML and verifies both invocation guards.
 
